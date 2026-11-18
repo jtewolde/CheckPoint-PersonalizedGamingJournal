@@ -19,6 +19,7 @@ import {
 import { DatePickerInput } from "@mantine/dates";
 
 import { PlaySession } from "@/app/types/PlaySession";
+import { normalizeStringArray } from "@/utils/normalizeStringArray";
 import { Game } from "@/app/types/Game";
 
 import { toast } from "react-toastify";
@@ -89,10 +90,12 @@ export default function PlaySessionModal({
     if (!opened) return;
 
     if (session) {
-      setSessionType(session.sessionType || []);
+      setSessionType(normalizeStringArray(session.sessionType));
       setPlaySessionNotes(session.notes || "");
       setPlaySessionDate(session.date ?? null);
-      setMood(session.mood || []);
+
+      // Normalize older mood values
+      setMood(normalizeStringArray(session.mood));
 
       setDuration(session.duration);
       setIsCustomDuration(
@@ -135,8 +138,8 @@ export default function PlaySessionModal({
           coverImage: selectedGameCover,
           duration,
           notes: playSessionNotes,
-          sessionType,
-          mood,
+          sessionType: normalizeStringArray(sessionType),
+          mood: normalizeStringArray(mood),
           date: playSessionDate,
         }),
       });

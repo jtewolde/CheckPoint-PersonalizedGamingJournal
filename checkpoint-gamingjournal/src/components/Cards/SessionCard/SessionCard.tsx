@@ -296,10 +296,14 @@ export default function PlaySessionCard({
               </Text>
             </Group>
 
-            {session.mood && (
+            {session?.mood && (
               <Group gap={5}>
                 <Smile size={14} />
-                <Text className={classes.mood}>{session.mood.join(", ")}</Text>
+                <Text className={classes.mood}>
+                  {Array.isArray(session?.mood)
+                    ? session.mood.join(", ")
+                    : session?.mood || ""}
+                </Text>
               </Group>
             )}
           </Group>
@@ -343,8 +347,6 @@ export default function PlaySessionCard({
       <PlaySessionModal
         opened={opened}
         onClose={close}
-        gameId={session.gameId}
-        gameName={session.gameName}
         session={session}
         onSuccess={() => {
           close();
