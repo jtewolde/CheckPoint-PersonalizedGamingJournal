@@ -26,7 +26,7 @@ import { toast } from "react-toastify";
 import classes from "./SessionModal.module.css";
 import { Smile, CalendarDays, NotebookPen, Clock } from "lucide-react";
 
-type PlaySessionModalProps = {
+type SessionModalProps = {
   opened: boolean;
   onClose: () => void;
   selectedGame?: Game | null;
@@ -35,13 +35,13 @@ type PlaySessionModalProps = {
   onSessionCreated?: () => void;
 };
 
-export default function PlaySessionModal({
+export default function SessionModal({
   opened,
   onClose,
   session,
   selectedGame,
   onSessionCreated,
-}: PlaySessionModalProps) {
+}: SessionModalProps) {
   // Play session duration
   const [duration, setDuration] = useState(0);
   const [isCustomDuration, setIsCustomDuration] = useState(false);

@@ -6,7 +6,7 @@ import { Heatmap } from "@mantine/charts";
 
 import SessionDayModal from "../SessionDayModal/SessionDayModal";
 import { PlaySession } from "@/app/types/PlaySession";
-import PlaySessionModal from "../../Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
 
 import classes from "./SessionHeatmap.module.css";
 

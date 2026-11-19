@@ -6,7 +6,7 @@ import { useMediaQuery, useDisclosure } from "@mantine/hooks";
 import { useLibraryGame } from "@/hooks/useLibraryGame";
 import { useAuth } from "@/context/Authcontext";
 
-import PlaySessionModal from "../../Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
 import EditGameInfoModal from "../../Modals/EditGameInfoModal/EditGameInfoModal";
 import AddToLibraryModal from "../../Modals/AddToLibraryModal/AddToLibraryModal";
 

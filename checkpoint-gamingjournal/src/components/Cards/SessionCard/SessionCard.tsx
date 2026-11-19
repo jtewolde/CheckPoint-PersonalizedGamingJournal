@@ -18,7 +18,7 @@ import {
 
 import { modals } from "@mantine/modals";
 
-import PlaySessionModal from "../../Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
 import { PlaySession } from "@/app/types/PlaySession";
 
 import {
@@ -44,17 +44,17 @@ import classes from "./SessionCard.module.css";
 type SessionCardVariant = "dashboard" | "sessions" | "compact";
 
 // Define the props for the PlaySessionCard component
-interface PlaySessionCardProps {
+interface SessionCardProps {
   session: PlaySession;
   variant?: SessionCardVariant;
   color?: string;
 }
 
-export default function PlaySessionCard({
+export default function SessionCard({
   session,
   variant = "sessions",
   color,
-}: PlaySessionCardProps) {
+}: SessionCardProps) {
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);

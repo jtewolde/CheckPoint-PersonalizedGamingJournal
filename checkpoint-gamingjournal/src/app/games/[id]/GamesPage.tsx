@@ -16,7 +16,7 @@ import GameJournal from "@/components/GamePageComponents/GameJournal/GameJournal
 import RelatedGames from "@/components/GamePageComponents/RelatedGames/RelatedGames";
 
 import GlobalLoader from "@/components/GlobalLoader/GlobalLoader";
-import PlaySessionModal from "@/components/Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "@/components/Modals/SessionModal/SessionModal";
 import EditGameInfoModal from "@/components/Modals/EditGameInfoModal/EditGameInfoModal";
 import AddToLibraryModal from "@/components/Modals/AddToLibraryModal/AddToLibraryModal";
 

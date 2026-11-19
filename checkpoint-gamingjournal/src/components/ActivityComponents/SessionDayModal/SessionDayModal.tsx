@@ -5,7 +5,7 @@ import { Modal, Text, LoadingOverlay, Stack } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 
 import { PlaySession } from "@/app/types/PlaySession";
-import PlaySessionCard from "@/components/Cards/SessionCard/SessionCard";
+import SessionCard from "@/components/Cards/SessionCard/SessionCard";
 
 import classes from "./SessionDayModal.module.css";
 
@@ -81,7 +81,7 @@ export default function SessionDayModal({
         {sessionsForDate.map((s) => {
           return (
             <div key={s._id} className={classes.cardsWrapper}>
-              <PlaySessionCard session={s} variant="sessions" color="#672adf" />
+              <SessionCard session={s} variant="sessions" color="#672adf" />
             </div>
           );
         })}

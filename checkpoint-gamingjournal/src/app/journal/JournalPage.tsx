@@ -55,7 +55,6 @@ export default function Journal() {
 
   // State variables for filters based on game, entry type, tags, and sorting order
   const [gameId, setGameId] = useState("all");
-  const [selectedGame, setSelectedGame] = useState("");
   const [selectedType, setSelectedType] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
