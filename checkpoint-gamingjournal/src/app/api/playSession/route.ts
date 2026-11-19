@@ -96,55 +96,80 @@ export async function POST(req: NextRequest) {
 }
 
 //=================================
-// GET PLAY SESSIONS(GET_)
+// GET PLAY SESSIONS(GET)
 // This API route is used to fetch all play sessions for a game in the user's library or all play sessions for the user if no gameID is provided as a query parameter
 //=================================
+
 export async function GET(req: NextRequest) {
   try {
-    // Get the authenticated user's session
+    // Authenticate user
     const session = await auth.api.getSession({
       headers: req.headers,
     });
 
-    // If user isn't authenticated, then return specific error
-    if (!session || !session.user) {
+    if (!session?.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const userId = session.user.id;
 
-    // Get the gameID from the query parameters for optional filtering of play sessions by game
+    // Retrieve query parameters
     const { searchParams } = new URL(req.url);
-    const gameID = searchParams.get("gameId");
 
-    // Cache key for play sessions, if the gameID is provided, then cache key is specific to that game, otherwise it's for all sessions of the user
-    const cacheKey = gameID
-      ? `play_sessions:${userId}:${gameID}`
-      : `play_sessions:${userId}`;
+    const page = Math.max(
+      1,
+      parseInt(searchParams.get("page") || "1", 10) || 1,
+    );
 
-    // Attempt to get play sessions from cache first
-    const cachedSessions = await redis.get(cacheKey);
+    const limit = Math.min(
+      50,
+      Math.max(1, parseInt(searchParams.get("limit") || "8", 10) || 8),
+    );
 
-    if (cachedSessions) {
-      return NextResponse.json(JSON.parse(cachedSessions));
+    const gameId = searchParams.get("gameId") || "";
+    const order = searchParams.get("order") === "asc" ? 1 : -1;
+
+    const skip = (page - 1) * limit;
+
+    // Build MongoDB query
+    const query: Record<string, any> = {
+      userId,
+    };
+
+    if (gameId) {
+      query.gameId = gameId;
     }
 
-    // Build the query for fetching play sessions, if gameID is provided, then filter by that gameID, otherwise get all play sessions for the user
-    const query: any = { userId };
-    if (gameID) {
-      query.gameId = gameID;
-    }
+    // Count total sessions matching the filters
+    const totalSessions = await PlaySessionCollection.countDocuments(query);
 
-    // Fetch play sessions from the database based on the query
-    const playSessions = await PlaySessionCollection.find(query).toArray();
+    // Calculate pagination
+    const totalPages = Math.ceil(totalSessions / limit);
 
-    // Cache the play sessions for future requests
-    await redis.set(cacheKey, JSON.stringify(playSessions), "EX", 60 * 60); // Cache for 1 hour
+    // Fetch paginated and sorted sessions
+    const playSessions = await PlaySessionCollection.find(query)
+      .sort({
+        date: order,
+        _id: order,
+      })
+      .skip(skip)
+      .limit(limit)
+      .toArray();
 
-    // Return json response with the play sessions
-    return NextResponse.json(playSessions);
+    return NextResponse.json({
+      sessions: playSessions,
+      pagination: {
+        currentPage: page,
+        totalPages,
+        totalSessions,
+        limit,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
+      },
+    });
   } catch (error) {
     console.error("Error fetching play sessions:", error);
+
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 },

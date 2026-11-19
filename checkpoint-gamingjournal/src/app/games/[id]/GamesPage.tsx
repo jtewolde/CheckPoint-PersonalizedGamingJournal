@@ -203,7 +203,7 @@ export default function GameDetails() {
   const fetchPlaySessions = async () => {
     try {
       const token = localStorage.getItem("bearer_token"); // Retrieve Bearer Token from local storage
-      const res = await fetch(`/api/playSession?gameID=${id}`, {
+      const res = await fetch(`/api/playSession/heatmap?gameID=${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
