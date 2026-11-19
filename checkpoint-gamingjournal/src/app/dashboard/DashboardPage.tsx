@@ -23,7 +23,7 @@ import { DonutChart, BarChart, LineChart } from "@mantine/charts";
 import SessionHeatmap from "@/components/ActivityComponents/SessionHeatmap/SessionHeatmap";
 import JournalEntryCard from "@/components/Cards/JournalEntryCard/EntryCard";
 import GameCard from "@/components/Cards/GameCard/GameCard";
-import PlaySessionModal from "@/components/Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "@/components/Modals/SessionModal/SessionModal";
 import EditGameInfoModal from "@/components/Modals/EditGameInfoModal/EditGameInfoModal";
 import JournalEntryModal from "@/components/Modals/JournalEntryModal/EntryModal";
 import FindGameModal from "@/components/Modals/FindGameModal/FindGameModal";
@@ -232,7 +232,7 @@ export default function Dashboard() {
   const fetchPlaySessions = async () => {
     try {
       const token = localStorage.getItem("bearer_token"); // Retrieve Bearer Token from local storage
-      const res = await fetch(`/api/playSession`, {
+      const res = await fetch(`/api/playSession/heatmap`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -362,6 +362,35 @@ export default function Dashboard() {
 
     return totalRating / ratedGames.length;
   };
+
+  // Get games completed during the current calendar year
+  const completedGamesThisYear = useMemo(() => {
+    const currentYear = new Date().getFullYear();
+
+    return libraryGames
+      .filter((game) => {
+        // Only include games with a completed status
+        const isCompleted =
+          game.status === "Completed" || game.status === "100%";
+
+        if (!isCompleted || !game.completionDate) {
+          return false;
+        }
+
+        const completionDate = new Date(game.completionDate);
+
+        // Ignore invalid dates and games completed in previous years
+        return (
+          !Number.isNaN(completionDate.getTime()) &&
+          completionDate.getFullYear() === currentYear
+        );
+      })
+      .sort(
+        (a, b) =>
+          new Date(b.completionDate).getTime() -
+          new Date(a.completionDate).getTime(),
+      );
+  }, [libraryGames]);
 
   // Function to calculate the top rated game in the user's library. This will be used to display as a quick stat card
   const calculateTopRatedGame = (games: any[]) => {
@@ -789,6 +818,88 @@ export default function Dashboard() {
                 )}
               </Paper>
             </SimpleGrid>
+
+            <Paper
+              shadow="sm"
+              radius="lg"
+              className={classes.completedGamesCard}
+            >
+              <div className={classes.completedGamesHeader}>
+                <div>
+                  <Group gap="xs">
+                    <ThemeIcon color="green" variant="light" size={36}>
+                      <Trophy size={20} />
+                    </ThemeIcon>
+
+                    <Text className={classes.quickStatLabel}>
+                      Games Completed in {new Date().getFullYear()}
+                    </Text>
+                  </Group>
+
+                  <Text className={classes.completedGamesCount}>
+                    {completedGamesThisYear.length}
+                  </Text>
+
+                  <Text className={classes.quickStatSubtext}>
+                    {completedGamesThisYear.length === 1
+                      ? "Game completed this year"
+                      : "Games completed this year"}
+                  </Text>
+                </div>
+
+                <Link href="/library" className={classes.viewAllLink}>
+                  View library
+                </Link>
+              </div>
+
+              <div className={classes.completedGamesList}>
+                {completedGamesThisYear.length === 0 ? (
+                  <Text className={classes.quickStatSubtext}>
+                    No games completed this year yet. Your accomplishments will
+                    appear here!
+                  </Text>
+                ) : (
+                  completedGamesThisYear.slice(0, 4).map((game) => (
+                    <Link
+                      href={`/games/${game.gameId}`}
+                      key={game._id}
+                      className={classes.completedGameItem}
+                    >
+                      <Image
+                        src={
+                          game.coverImage
+                            ? `https:${game.coverImage.replace(
+                                "t_thumb",
+                                "t_1080p",
+                              )}`
+                            : PlaceHolderImage.src
+                        }
+                        alt={game.title}
+                        className={classes.completedGameCover}
+                      />
+
+                      <div className={classes.completedGameDetails}>
+                        <Text className={classes.completedGameTitle}>
+                          {game.title}
+                        </Text>
+
+                        <Text className={classes.completedGameDate}>
+                          Completed{" "}
+                          {new Date(game.completionDate).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            },
+                          )}
+                        </Text>
+                      </div>
+                    </Link>
+                  ))
+                )}
+              </div>
+            </Paper>
 
             <SimpleGrid
               cols={{ base: 1, sm: 2, md: 2, lg: 2, xl: 2 }}
