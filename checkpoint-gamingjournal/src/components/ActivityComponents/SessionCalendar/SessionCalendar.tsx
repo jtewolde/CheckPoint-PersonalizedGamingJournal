@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { isSameDay } from "@/utils/dateUtils";
 
-import PlaySessionModal from "../../Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
 import SessionDayModal from "../SessionDayModal/SessionDayModal";
 import { PlaySession } from "@/app/types/PlaySession";
 

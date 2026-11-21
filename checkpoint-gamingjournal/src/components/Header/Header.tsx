@@ -88,6 +88,7 @@ export function Header() {
     },
     { label: "Library", icon: <Library size={15} />, href: "/library" },
     { label: "Journal", icon: <Notebook size={15} />, href: "/journal" },
+    { label: "Sessions", icon: <Timer size={15} />, href: "/sessions" },
     {
       label: "Discover",
       icon: <Compass size={15} />,
