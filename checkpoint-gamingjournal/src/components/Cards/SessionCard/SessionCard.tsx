@@ -204,7 +204,7 @@ export default function SessionCard({
               : classes.sessions
         }`}
         style={{
-          borderLeft: `5px solid ${color || "#c7c7c7"}`,
+          borderLeft: `5px solid ${color || "transparent"}`,
         }}
       >
         {/* COVER IMAGE */}
