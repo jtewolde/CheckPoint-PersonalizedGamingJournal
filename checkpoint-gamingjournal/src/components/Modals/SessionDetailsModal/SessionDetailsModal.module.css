@@ -1,0 +1,11 @@
+.modal {
+  font-family: "Noto Sans", sans-serif;
+}
+
+.modal :global(.mantine-Modal-content) {
+  border: 1px solid #302b3b;
+}
+
+.modal :global(.mantine-Modal-body) {
+  overflow: hidden;
+}

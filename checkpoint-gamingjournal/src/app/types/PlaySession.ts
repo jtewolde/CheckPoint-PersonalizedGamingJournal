@@ -8,5 +8,4 @@ export type PlaySession = {
   notes: string;
   sessionType: string[];
   mood?: string[];
-  platform?: string;
 };

@@ -13,12 +13,12 @@ import {
   Group,
   Menu,
   OverflowList,
-  Spoiler,
 } from "@mantine/core";
 
 import { modals } from "@mantine/modals";
 
 import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
+import SessionDetailsModal from "@/components/Modals/SessionDetailsModal/SessionDetailsModal";
 import { PlaySession } from "@/app/types/PlaySession";
 
 import {
@@ -59,6 +59,8 @@ export default function SessionCard({
 
   const [loading, setLoading] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);
+  const [detailsOpened, { open: openDetails, close: closeDetails }] =
+    useDisclosure(false);
 
   const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -245,7 +247,7 @@ export default function SessionCard({
               <Menu.Dropdown onClick={(e) => e.stopPropagation()}>
                 <Menu.Item
                   leftSection={<Eye size={20} />}
-                  onClick={handleViewSession}
+                  onClick={openDetails}
                 >
                   View Session
                 </Menu.Item>
@@ -280,6 +282,12 @@ export default function SessionCard({
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
+
+            <SessionDetailsModal
+              opened={detailsOpened}
+              onClose={closeDetails}
+              session={session}
+            />
           </div>
 
           {/* SESSION METADATA */}
