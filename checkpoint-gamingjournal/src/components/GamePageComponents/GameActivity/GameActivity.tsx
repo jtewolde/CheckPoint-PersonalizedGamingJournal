@@ -91,12 +91,6 @@ export default function GameActivity({
       }));
   }, [sessions]);
 
-  const recentSessions = useMemo(() => {
-    return [...sessions]
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 3);
-  }, [sessions]);
-
   return (
     <div className={classes.wrapper}>
       {sessions.length === 0 ? (
