@@ -131,6 +131,21 @@ export async function GET(req: NextRequest) {
 
     const skip = (page - 1) * limit;
 
+    // Get the current cache version for this user
+    const cacheVersion =
+      (await redis.get(`play_sessions_version:${userId}`)) || "0";
+
+    // Create a unique cache key based on the request parameters
+    const cacheKey = `play_sessions:${userId}:${cacheVersion}:${gameId || "all"}:${page}:${limit}:${order}`;
+
+    // Check Redis cache
+    const cachedSessions = await redis.get(cacheKey);
+
+    if (cachedSessions) {
+      console.log("Returning cached play sessions for: ", cacheKey);
+      return NextResponse.json(JSON.parse(cachedSessions));
+    }
+
     // Build MongoDB query
     const query: Record<string, any> = {
       userId,
@@ -156,7 +171,8 @@ export async function GET(req: NextRequest) {
       .limit(limit)
       .toArray();
 
-    return NextResponse.json({
+    // Construct API response
+    const response = {
       sessions: playSessions,
       pagination: {
         currentPage: page,
@@ -166,7 +182,12 @@ export async function GET(req: NextRequest) {
         hasNextPage: page < totalPages,
         hasPreviousPage: page > 1,
       },
-    });
+    };
+
+    // Cache response for five minutes (300 seconds)
+    await redis.set(cacheKey, JSON.stringify(response), "EX", 60 * 5);
+
+    return NextResponse.json(response);
   } catch (error) {
     console.error("Error fetching play sessions:", error);
 
