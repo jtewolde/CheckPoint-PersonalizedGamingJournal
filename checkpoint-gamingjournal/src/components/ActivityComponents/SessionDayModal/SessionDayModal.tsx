@@ -41,6 +41,7 @@ export default function SessionDayModal({
       month: "long",
       day: "numeric",
       year: "numeric",
+      weekday: "long",
     });
   };
 
@@ -53,15 +54,12 @@ export default function SessionDayModal({
       onClose={onClose}
       size="xl"
       fullScreen={isMobile}
-      title={
-        "Play Sessions on " +
-        (selectedDate ? formatDate(selectedDate) : "No Date Selected")
-      }
+      title={selectedDate ? formatDate(selectedDate) : "No Date Selected"}
       styles={{
         title: {
           fontFamily: "Barlow",
           fontSize: "18px",
-          fontWeight: "600",
+          fontWeight: "400",
         },
         header: {
           marginBottom: "0.5rem",
