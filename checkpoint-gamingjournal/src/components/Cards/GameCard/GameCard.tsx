@@ -608,7 +608,7 @@ export default function GameCard({
               }
               onClick={handleQuickLibraryAction}
             >
-              {isInLibrary ? "Remove from Library" : "Add to Library"}
+              {isInLibrary ? "Remove" : "Add to Library"}
             </Button>
           </div>
         </div>

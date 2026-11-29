@@ -258,6 +258,10 @@ export default function AddToLibraryModal({
                 </Text>
 
                 <Text size="sm" c="dimmed">
+                  {game?.genres[0]}
+                </Text>
+
+                <Text size="sm" c="dimmed">
                   {game.involved_companies?.length
                     ? game.involved_companies
                         .filter((company: any) => company.developer)
