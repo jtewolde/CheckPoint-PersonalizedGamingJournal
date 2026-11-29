@@ -1,17 +1,16 @@
-
-.filterContainer{
+.filterContainer {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
 }
 
-.filterBadge{
-  font-family: 'Poppins';
+.filterBadge {
+  font-family: "Poppins";
   font-weight: 500;
 }
 
-.buttonActions{
+.buttonActions {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -19,17 +18,17 @@
   gap: 1rem;
 }
 
-.filterButton{
-  width: auto;
-  font-family: 'Noto Sans';
+.saveButton,
+.clearButton {
+  font-family: "Poppins";
   font-weight: 400;
-  font-size: 18px;
-  border: 1px solid black;
 }
 
-.saveButton, .clearButton{
-  font-family: 'Poppins';
-  font-weight: 400;
+.buttonContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .scrollBar {
@@ -38,26 +37,24 @@
     background-color: #777575;
   }
 
-  &[data-orientation='vertical'] .thumb {
+  &[data-orientation="vertical"] .thumb {
     background-color: black;
   }
 }
 
 @media (max-width: 480px) {
-
-  .filterContainer{
+  .filterContainer {
     flex-direction: column;
     gap: 1rem;
   }
 
-  .filterTopRow{
+  .filterTopRow {
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 1rem;
   }
 
-  .totalFiltersText{
+  .totalFiltersText {
     font-size: 18px;
   }
 }
-
