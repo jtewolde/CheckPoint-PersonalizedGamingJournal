@@ -12,7 +12,14 @@ import GamePageSearch from "@/components/GamePageSearch/GamePageSearch";
 
 import { Star } from "lucide-react";
 
-import { Text, SimpleGrid, Pagination, Select, ThemeIcon } from "@mantine/core";
+import {
+  Text,
+  SimpleGrid,
+  Pagination,
+  Select,
+  ThemeIcon,
+  EmptyState,
+} from "@mantine/core";
 
 import classes from "./Popular.module.css";
 
@@ -194,10 +201,12 @@ export default function PopularPage() {
 
               <div className={classes.filterContainer}>
                 <GameFilters
-                  className={classes.gameFilters}
+                  className={classes.filterButton}
                   size={isMobile ? "input-lg" : "lg"}
                   variant={isMobile ? "small" : "default"}
+                  buttonVariant="outline"
                   totalGames={total}
+                  color="indigo"
                   sortOption={sortOption}
                   selectedType={selectedType}
                   selectedGenres={selectedGenre}
@@ -255,7 +264,7 @@ export default function PopularPage() {
                 />
               ))
             : filteredGames.map((game) => (
-                <GameCard key={game.id} game={game} />
+                <GameCard key={game.id} game={game} variant="default" />
               ))}
         </SimpleGrid>
 

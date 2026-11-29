@@ -196,11 +196,12 @@ export default function TrendingPage() {
 
               <div className={classes.filterContainer}>
                 <GameFilters
-                  className={classes.gameFilters}
-                  variant={isMobile ? "small" : "default"}
+                  className={classes.filterButton}
                   size={isMobile ? "input-lg" : "lg"}
-                  radius="md"
+                  variant={isMobile ? "small" : "default"}
+                  buttonVariant="outline"
                   totalGames={total}
+                  color="indigo"
                   sortOption={sortOption}
                   selectedType={selectedType}
                   selectedGenres={selectedGenre}

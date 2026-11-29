@@ -113,6 +113,12 @@
   gap: 1rem;
 }
 
+.filterButton {
+  background: #1d1824;
+  border: 1.6px solid rgba(138, 92, 246, 0.648);
+  color: #8b5cf6;
+}
+
 .gameFilters {
   width: 100%;
   flex-shrink: 0;
