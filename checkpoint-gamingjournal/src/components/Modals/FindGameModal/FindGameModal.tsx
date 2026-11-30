@@ -43,7 +43,7 @@ export default function FindGameModal({
   description = "Find and select a game from your library to continue.",
   actionLabel = "Continue",
 }: FindGameModalProps) {
-  const isMobile = useMediaQuery("(max-width: 48em)");
+  const isMobile = useMediaQuery("(max-width: 530px)");
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGame, setSelectedGame] = useState<LibraryGame | null>(null);
@@ -81,6 +81,7 @@ export default function FindGameModal({
       centered
       size="xl"
       radius="md"
+      fullScreen={isMobile}
     >
       <Modal.Overlay />
 
@@ -108,7 +109,7 @@ export default function FindGameModal({
         </Modal.Header>
 
         <Modal.Body p={isMobile ? "sm" : "md"}>
-          <Stack gap="md">
+          <Stack gap="sm">
             {/* Search */}
             <TextInput
               placeholder="Search your library..."
@@ -122,7 +123,7 @@ export default function FindGameModal({
 
             {/* Game results */}
             <ScrollArea
-              h={isMobile ? 400 : 450}
+              h={isMobile ? 900 : 450}
               scrollbars="y"
               offsetScrollbars
             >

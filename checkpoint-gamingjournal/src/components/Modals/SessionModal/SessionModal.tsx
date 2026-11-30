@@ -263,11 +263,11 @@ export default function SessionModal({
               size="md"
               minRows={3}
               maxRows={10}
-              maxLength={2500}
+              maxLength={5000}
               autosize
               label="Session Summary"
               placeholder="Enter play session notes..."
-              description={`${playSessionNotes.length}/2500 characters`}
+              description={`${playSessionNotes.length}/5000 characters`}
               value={playSessionNotes}
               onChange={(e) => setPlaySessionNotes(e.target.value)}
               mt={10}
