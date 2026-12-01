@@ -201,7 +201,7 @@ export default function Journal() {
 
       const params = new URLSearchParams({
         page: pageNum.toString(),
-        limit: "6",
+        limit: "8",
         gameId: gameId !== "all" ? gameId : "",
         type: selectedType,
         tag: selectedTags.length > 0 ? selectedTags.join(",") : "",
