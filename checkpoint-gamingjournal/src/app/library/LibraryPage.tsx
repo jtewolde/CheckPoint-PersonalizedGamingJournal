@@ -41,7 +41,7 @@ export default function Library() {
   const [filterWishlist, setFilterWishlist] = useState(false);
   const [sortOption, setSortOption] = useState("release_date_newest");
 
-  const isMobile = useMediaQuery("(max-width: 646px)");
+  const isMobile = useMediaQuery("(max-width: 530px)");
   const router = useRouter();
   const [search, setSearch] = useState("");
 
@@ -194,90 +194,63 @@ export default function Library() {
           </Text>
         </div>
 
-        <div className={classes.toolbar}>
-          <div className={classes.searchContainer}>
-            <GamePageSearch
-              size="lg"
-              radius="md"
-              value={search}
-              onChange={setSearch}
-            />
-          </div>
+        {/* Search and actions */}
+        <div className={classes.toolbarContainer}>
+          <div className={classes.toolbar}>
+            <div className={classes.toolbarTop}>
+              <div className={classes.searchContainer}>
+                <GamePageSearch
+                  size="lg"
+                  radius="md"
+                  value={search}
+                  onChange={setSearch}
+                />
+              </div>
 
-          <div className={classes.actionRow}>
-            <div className={classes.sortContainer}>
-              {/* Sort By Dropdown */}
-              <Select
-                className={classes.filterDropdown}
-                size="lg"
-                variant="filled"
-                placeholder="Select an option"
-                checkIconPosition="left"
-                data={[
-                  { value: "alphabetical", label: "Alphabetical (A-Z)" },
-                  {
-                    value: "alphabetical_reverse",
-                    label: "Alphabetical (Z-A)",
-                  },
-                  {
-                    value: "release_date_newest",
-                    label: "Release Date (Newest)",
-                  },
-                  {
-                    value: "release_date_oldest",
-                    label: "Release Date (Oldest)",
-                  },
-                  { value: "rating_high", label: "Your Rating (High-Low)" },
-                  {
-                    value: "rating_low",
-                    label: "Your Rating (Low-High)",
-                  },
-                  { value: "hours_high", label: "Hours Played (High-Low)" },
-                  { value: "hours_low", label: "Hours Played (Low-High)" },
-                ]}
-                value={sortOption}
-                onChange={(value) => setSortOption(value || "recent")}
-              />
-            </div>
+              <div className={classes.toolbarButtons}>
+                <RemoveGameModal
+                  opened={opened}
+                  onClose={close}
+                  libraryGames={games}
+                />
 
-            <div className={classes.filterContainer}>
-              <div className={classes.removeButtonContainer}>
-                <ActionIcon
-                  size="input-lg"
+                <Button
+                  className={classes.removeButton}
+                  fullWidth
+                  size="lg"
                   variant="outline"
                   color="#e72a2a"
                   onClick={open}
+                  leftSection={<Trash2 size={22} />}
                 >
-                  <Trash2 size={25} />
-                </ActionIcon>
-              </div>
+                  Remove
+                </Button>
 
-              <LibraryFilters
-                className={classes.filterButton}
-                size={isMobile ? "input-lg" : "lg"}
-                variant={isMobile ? "small" : "default"}
-                buttonVariant={isMobile ? "outline" : "filled"}
-                totalGames={totalGames}
-                status={selectedStatus}
-                ratedOnly={filterRating}
-                platinumOnly={filterPlatinum}
-                wishlistOnly={filterWishlist}
-                platform={selectedPlatform}
-                platforms={availablePlatforms}
-                onStatusChange={setSelectedStatus}
-                onRatedChange={setFilterRating}
-                onPlatinumChange={setFilterPlatinum}
-                onWishlistChange={setFilterWishlist}
-                onPlatformChange={setSelectedPlatform}
-              />
+                <LibraryFilters
+                  className={classes.filterButton}
+                  size="lg"
+                  variant="default"
+                  buttonVariant="outline"
+                  totalGames={totalGames}
+                  status={selectedStatus}
+                  ratedOnly={filterRating}
+                  platinumOnly={filterPlatinum}
+                  wishlistOnly={filterWishlist}
+                  platform={selectedPlatform}
+                  platforms={availablePlatforms}
+                  sortOption={sortOption}
+                  onStatusChange={setSelectedStatus}
+                  onRatedChange={setFilterRating}
+                  onPlatinumChange={setFilterPlatinum}
+                  onWishlistChange={setFilterWishlist}
+                  onPlatformChange={setSelectedPlatform}
+                  onSortChange={(value) =>
+                    setSortOption(value ?? "release_date_newest")
+                  }
+                />
+              </div>
             </div>
           </div>
-
-          <RemoveGameModal
-            opened={opened}
-            onClose={close}
-            libraryGames={games}
-          />
         </div>
 
         {filteredGames.length > 0 && (

@@ -15,8 +15,7 @@ import {
   Text,
   Badge,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
-import { useMediaQuery } from "@mantine/hooks";
+import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { Funnel, RefreshCcw } from "lucide-react";
 
 import classes from "./GameFilters.module.css";
@@ -167,12 +166,13 @@ export default function GameFilters({
       <Modal
         opened={opened}
         onClose={close}
-        centered
         size="xl"
+        centered
+        radius={isMobile ? 0 : "md"}
         title={
           <Stack gap={2}>
             <Group gap="xs">
-              <Text fw={600} size="xl">
+              <Text fw={600} size={isMobile ? "lg" : "xl"}>
                 Sort & Filter Games
               </Text>
 
@@ -204,7 +204,11 @@ export default function GameFilters({
               Filter games by their type, genre, and themes.
             </Text>
 
-            <SimpleGrid cols={2} spacing="lg">
+            <SimpleGrid
+              cols={{ base: 1, sm: 2 }}
+              spacing={{ base: "md", sm: "lg" }}
+              verticalSpacing="md"
+            >
               {/* Filter by Game Type with MultiSelect */}
               <MultiSelect
                 size="md"
@@ -327,7 +331,11 @@ export default function GameFilters({
               Choose your preferred game modes and platforms.
             </Text>
 
-            <SimpleGrid cols={2} spacing="lg">
+            <SimpleGrid
+              cols={{ base: 1, sm: 2 }}
+              spacing={{ base: "md", sm: "lg" }}
+              verticalSpacing="md"
+            >
               {/* Filter by Game Modes with MultiSelect */}
               <MultiSelect
                 size="md"

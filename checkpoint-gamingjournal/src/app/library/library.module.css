@@ -69,47 +69,60 @@
 
 .toolbar {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   gap: 1rem;
-
   width: 100%;
-  margin-top: 0.6rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
+}
 
-  border-radius: 12px;
+.toolbarTop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbarBottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: 100%;
 }
 
 .searchContainer {
-  width: 40%;
+  width: 30%;
 }
 
-.actionRow {
+.toolbarButtons {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  width: 100%;
-}
-
-.filterContainer {
-  display: flex;
-  align-items: flex-end;
+  gap: 0.75rem;
   flex-shrink: 0;
-  gap: 1rem;
+}
+
+.addButton,
+.removeButton,
+.filterButton {
+  font-family: "Poppins";
+  height: 48px;
+  font-weight: 500;
+}
+
+.addButton {
+  background: #1f3020;
+  border: 1.6px solid rgba(94, 239, 68, 0.696);
+  color: #44ef44;
+}
+
+.removeButton {
+  background: #24181b;
+  border: 1.6px solid rgba(239, 68, 68, 0.634);
+  color: #ef4444;
 }
 
 .filterButton {
-  width: 100%;
-  flex-shrink: 0;
-  font-family: "Inter";
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.sortContainer {
-  flex-shrink: 0;
+  background: #1d1824;
+  border: 1.6px solid rgba(138, 92, 246, 0.648);
+  color: #8b5cf6;
 }
 
 .noGamesText {
@@ -161,39 +174,34 @@
     padding-right: 1rem;
   }
 
-  .toolbar {
+  .toolbarTop {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
   }
 
   .searchContainer {
     width: 100%;
   }
 
-  .actionRow {
-    display: flex;
-    align-items: center;
+  .toolbarButtons {
     width: 100%;
-    gap: 0.6rem;
   }
 
-  .sortContainer {
-    width: 69%;
+  .toolbarButtons button {
+    flex: 1;
+  }
+
+  .toolbarBottom {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .filterContainer {
-    display: flex;
-    align-items: center;
-    flex: 1;
     width: 100%;
-    gap: 0.6rem;
   }
 
-  .filterDropdown,
   .filterButton {
     width: 100%;
-    min-width: 0;
   }
 
   .removeButtonContainer {
