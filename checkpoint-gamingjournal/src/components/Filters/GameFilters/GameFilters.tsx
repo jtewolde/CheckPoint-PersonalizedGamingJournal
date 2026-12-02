@@ -245,6 +245,10 @@ export default function GameFilters({
                   },
                   { value: "Remake", label: "Remake" },
                   { value: "Remaster", label: "Remaster" },
+                  { value: "Bundle", label: "Bundle" },
+                  { value: "Port", label: "Port" },
+                  { value: "Spin-off", label: "Spin-off" },
+                  { value: "Update", label: "Update" },
                 ]}
                 value={draftType}
                 onChange={setDraftType}

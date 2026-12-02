@@ -59,7 +59,7 @@ export default function TrendingPage() {
     selectedPlatform,
   ]);
 
-  // Fetch the
+  // Fetch the trending games from the IGDB API
   useEffect(() => {
     const fetchTrendingGames = async () => {
       try {
@@ -221,10 +221,6 @@ export default function TrendingPage() {
         </div>
 
         <div className={classes.resultsContainer}>
-          <Text className={classes.resultsText}>
-            Showing {filteredGames.length} of {total.toLocaleString()} games
-          </Text>
-
           <ActiveFilters
             selectedTypes={selectedType}
             selectedGenres={selectedGenre}

@@ -121,7 +121,6 @@ export async function GET(req: NextRequest) {
 
     // Create a final whereClause that combines all of the applied filters for the query body
     const whereClause = whereConditions.join(" & ");
-    console.log("Where Conditions", whereConditions);
 
     // Create a sortClause that will store the different ways to sort the game results
     let sortClause = "";
