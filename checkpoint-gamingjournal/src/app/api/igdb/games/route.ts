@@ -47,8 +47,12 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
 
     const searchQuery = searchParams.get("query") || "";
-    const limit = parseInt(searchParams.get("limit") || "12", 10);
-    const offset = parseInt(searchParams.get("offset") || "0", 10);
+    const limit = Math.min(
+      Math.max(parseInt(searchParams.get("limit") || "36", 10), 1),
+      500,
+    );
+
+    const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
 
     // Filter params
     const sort = searchParams.get("sort");
@@ -66,16 +70,17 @@ export async function GET(req: NextRequest) {
       searchParams.get("platforms")?.split(",").filter(Boolean) || [];
 
     // Create a unique cache key
-    const cacheKey = `igdb_games:
-    ${searchQuery}:
-    ${limit}:
-    ${offset}:
-    ${sort || ""}:
-    ${game_types.join(",")}:
-    ${genres.join(",")}:
-    ${themes.join(",")}:
-    ${modes.join(",")}:
-    ${platforms.join(",")}`;
+    const cacheKey = `igdb_games:${JSON.stringify({
+      query: searchQuery,
+      limit,
+      offset,
+      sort: sort ?? "",
+      types: game_types,
+      genres,
+      themes,
+      modes,
+      platforms,
+    })}`;
 
     // Try Redis cache first
     const cachedData = await redis.get(cacheKey);
@@ -159,38 +164,20 @@ export async function GET(req: NextRequest) {
     // Combine conditions
     const whereClause = whereConditions.join(" & ");
 
-    console.log("Where Conditions:", whereConditions);
+    // Sort options mapping
+    const sortOptions: Record<string, string> = {
+      alphabetical: "name asc",
+      alphabetical_reverse: "name desc",
+      first_release_date: "first_release_date desc",
+      first_release_date_oldest: "first_release_date asc",
+      total_rating: "total_rating desc",
+      total_rating_reverse: "total_rating asc",
+    };
 
-    // Sorting
-    let sortClause = "";
-
-    if (sort === "alphabetical") {
-      sortClause = "sort name asc;";
-    }
-
-    if (sort === "alphabetical_reverse") {
-      sortClause = "sort name desc;";
-    }
-
-    if (sort === "first_release_date") {
-      sortClause = "sort first_release_date desc;";
-    }
-
-    if (sort === "first_release_date_oldest") {
-      sortClause = "sort first_release_date asc;";
-    }
-
-    if (sort === "total_rating") {
-      sortClause = "sort total_rating desc;";
-    }
-
-    if (sort === "total_rating_reverse") {
-      sortClause = "sort total_rating asc;";
-    }
+    const sortClause = sortOptions[sort ?? ""] ?? "first_release_date desc";
 
     // Construct IGDB query
-    const body = searchQuery
-      ? `
+    const body = `
         fields
           name,
           alternative_names.name,
@@ -217,28 +204,9 @@ export async function GET(req: NextRequest) {
 
         where ${whereClause};
 
-        sort total_rating desc;
+        sort ${sortClause};
 
         limit ${limit};
-        offset ${offset};
-      `
-      : `
-        fields
-          name,
-          summary,
-          genres,
-          cover.url,
-          version_title;
-
-        where
-          rating >= 80 &
-          first_release_date >= ${thirtyDaysAgo} &
-          first_release_date <= ${currentTimestamp} &
-          cover != null;
-
-        sort rating desc;
-
-        limit 6;
         offset ${offset};
       `;
 
