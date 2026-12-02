@@ -47,7 +47,7 @@ export default function TrendingSection() {
 
   return (
     <SimpleGrid
-      cols={{ base: 2, sm: 3, md: 4, lg: 5, xl: 6 }}
+      cols={{ base: 2, md: 3, xl: 6 }}
       className={classes.trendingGamesGrid}
     >
       {loading

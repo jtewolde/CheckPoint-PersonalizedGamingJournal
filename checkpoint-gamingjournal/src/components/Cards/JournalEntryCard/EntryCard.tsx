@@ -215,34 +215,36 @@ export default function JournalEntryCard({
         {/*TITLE*/}
         <Text className={classes.title}>{entry.title}</Text>
 
-        <Group gap={5} wrap="wrap">
+        <Group className={classes.metadataRow} gap={6} wrap="wrap">
           <Badge
             color={entryTypeColors[entry.entryType ?? "General"]}
             variant="light"
-            radius="md"
+            radius="sm"
+            size="sm"
             fw={500}
           >
-            {entry.entryType}
+            {entry.entryType || "General"}
           </Badge>
 
           <OverflowList
             data={entry.tags || []}
             maxVisibleItems={isMobile ? 1 : 2}
-            gap={5}
+            gap={6}
             renderItem={(tag, index) => (
               <Badge
-                color="white"
-                radius="md"
-                variant="default"
-                fw={500}
                 key={index}
+                color="gray"
+                variant="outline"
+                radius="sm"
+                size="sm"
+                fw={400}
                 className={classes.metaBadge}
               >
                 {tag}
               </Badge>
             )}
             renderOverflow={(items) => (
-              <Badge variant="default" color="gray" radius="md" fw={500}>
+              <Badge color="gray" variant="subtle" radius="sm" size="sm">
                 +{items.length}
               </Badge>
             )}
@@ -250,15 +252,15 @@ export default function JournalEntryCard({
         </Group>
 
         {/* PREVIEW TEXT */}
-        <Text className={classes.content}>
-          {entry.content.length > 500
-            ? `${entry.content.slice(0, 800)}...`
-            : entry.content}
-        </Text>
+        <Text className={classes.content}>{entry.content}</Text>
 
         {/*FOOTER*/}
         <div className={classes.footer}>
-          <Text className={classes.date}>{entry.displayDate}</Text>
+          <Group gap={6} align="center">
+            <Calendar size={14} color="#888394" />
+
+            <Text className={classes.date}>{entry.displayDate}</Text>
+          </Group>
         </div>
       </div>
     </div>

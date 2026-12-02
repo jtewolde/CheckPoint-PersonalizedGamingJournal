@@ -3,14 +3,21 @@
 import { useState, useEffect } from "react";
 import {
   MultiSelect,
-  Drawer,
+  Modal,
   Stack,
   Button,
   ActionIcon,
   Tooltip,
+  Group,
+  SimpleGrid,
+  Divider,
+  Box,
+  Text,
+  Badge,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { Funnel, RefreshCcw } from "lucide-react";
+
 import classes from "./GameFilters.module.css";
 
 type GameFiltersVariant = "default" | "small";
@@ -22,6 +29,7 @@ interface GameFilterProps {
   radius?: "xs" | "sm" | "md" | "lg" | "xl";
   className?: string;
   variant: GameFiltersVariant;
+  buttonVariant: "outline" | "filled";
   totalGames: number;
   sortOption: string;
   selectedType: string[];
@@ -44,6 +52,7 @@ export default function GameFilters({
   radius = "md",
   className,
   variant,
+  buttonVariant,
   totalGames,
   sortOption,
   selectedType,
@@ -60,6 +69,7 @@ export default function GameFilters({
 }: GameFilterProps) {
   // States for managing the drawer visibility
   const [opened, { toggle, close }] = useDisclosure(false);
+  const isMobile = useMediaQuery("(max-width: 646px)");
 
   // Determine if any filters are active and count them
   const activeFilters =
@@ -126,6 +136,7 @@ export default function GameFilters({
               className={className}
               size={size}
               radius={radius}
+              variant={buttonVariant}
               color={color}
               leftSection={<Funnel size={25} />}
               onClick={toggle}
@@ -138,6 +149,7 @@ export default function GameFilters({
         {variant === "small" && (
           <Tooltip label="Apply Filters" position="top">
             <ActionIcon
+              className={className}
               variant="outline"
               size={size}
               radius={radius}
@@ -150,328 +162,309 @@ export default function GameFilters({
         )}
       </div>
 
-      {/* Drawer component to hold the filter options, slides in from left */}
-      <Drawer
+      {/* Modal component to hold the filter options, slides in from left */}
+      <Modal
         opened={opened}
         onClose={close}
-        position="left"
-        size="330px"
-        title="Sort and Filter"
-        className={classes.drawer}
-        styles={{
-          title: {
-            fontSize: "24px",
-            color: "white",
-            fontFamily: "Noto Sans",
-            fontWeight: 300,
-          },
-          close: {
-            color: "white",
-          },
-        }}
-        removeScrollProps={{ allowPinchZoom: true }}
-        keepMounted
+        size="xl"
+        centered
+        radius={isMobile ? 0 : "md"}
+        title={
+          <Stack gap={2}>
+            <Group gap="xs">
+              <Text fw={600} size={isMobile ? "lg" : "xl"}>
+                Sort & Filter Games
+              </Text>
+
+              {numberOfActiveFilters > 0 && (
+                <Badge color="blue" variant="light">
+                  {numberOfActiveFilters} Active
+                </Badge>
+              )}
+            </Group>
+
+            <Text size="xs" c="dimmed">
+              Customize how your game library is organized.
+            </Text>
+          </Stack>
+        }
+        className={classes.filterModal}
       >
         <Stack
           className={classes.drawerFilters}
           gap="xs"
           justify="center"
-          mt={20}
+          mt="md"
         >
-          {/* Filter by Game Type with MultiSelect */}
-          <MultiSelect
-            size="md"
-            label="Game Types"
-            maxDropdownHeight={200}
-            placeholder={selectedType.length === 0 ? "Choose a Type" : ""}
-            checkIconPosition="left"
-            scrollAreaProps={{
-              type: "auto",
-              scrollbarSize: 10,
-              scrollbars: "y",
-              classNames: { scrollbar: classes.scrollBar },
-            }}
-            styles={{
-              label: {
-                color: "white",
-                fontFamily: "Noto Sans",
-                fontSize: "20px",
-                fontWeight: 300,
-              },
-              pill: {
-                backgroundColor: "#b6becaff",
-                fontWeight: 500,
-                fontFamily: "Noto Sans",
-                color: "black",
-              },
-            }}
-            data={[
-              { value: "Main Game", label: "Main Game" },
-              { value: "Expansion", label: "Expansion" },
-              { value: "Standalone Expansion", label: "Standalone Expansions" },
-              { value: "Remake", label: "Remake" },
-              { value: "Remaster", label: "Remaster" },
-            ]}
-            value={draftType}
-            onChange={setDraftType}
-            className={classes.filterSelect}
-            mb="md"
-          />
+          <Box>
+            <Text fw={600} size="sm" mb={4}>
+              Game Attributes
+            </Text>
+            <Text size="xs" c="dimmed" mb="md">
+              Filter games by their type, genre, and themes.
+            </Text>
 
-          {/* Filter by Game Genres with MultiSelect */}
-          <MultiSelect
-            size="md"
-            label="Genres"
-            maxDropdownHeight={200}
-            placeholder={selectedGenres.length === 0 ? "Choose a Genre" : ""}
-            checkIconPosition="left"
-            scrollAreaProps={{
-              type: "auto",
-              scrollbarSize: 10,
-              scrollbars: "y",
-              classNames: { scrollbar: classes.scrollBar },
-            }}
-            styles={{
-              label: {
-                color: "white",
-                fontFamily: "Noto Sans",
-                fontSize: "20px",
-                fontWeight: 300,
-              },
-              pill: {
-                backgroundColor: "#b6becaff",
-                fontWeight: 500,
-                fontFamily: "Noto Sans",
-                color: "black",
-              },
-            }}
-            data={[
-              { value: "adventure", label: "Adventure" },
-              { value: "arcade", label: "Arcade" },
-              { value: "card-and-board game", label: "Card & Board Game" },
-              { value: "fighting", label: "Fighting" },
-              {
-                value: "hack-and-slash-beat-em-up",
-                label: "Hack and Slash/Beat em Up",
-              },
-              { value: "indie", label: "Indie" },
-              { value: "moba", label: "MOBA" },
-              { value: "music", label: "Music" },
-              { value: "platform", label: "Platform" },
-              { value: "point-and-click", label: "Point and Click" },
-              { value: "puzzle", label: "Puzzle" },
-              { value: "quiz-trivia", label: "Quiz/Trivia" },
-              { value: "racing", label: "Racing" },
-              {
-                value: "real-time-strategy-rts",
-                label: "Real Time Strategy (RTS)",
-              },
-              { value: "role-playing-rpg", label: "Role-Playing (RPG)" },
-              { value: "shooter", label: "Shooter" },
-              { value: "simulator", label: "Simulator" },
-              { value: "sport", label: "Sports" },
-              { value: "strategy", label: "Strategy" },
-              { value: "tactical", label: "Tactical" },
-              {
-                value: "turn-based-strategy-tbs",
-                label: "Turn-Based Strategy (TBS)",
-              },
-            ]}
-            value={draftGenres}
-            onChange={setDraftGenres}
-            className={classes.filterSelect}
-            mb="md"
-          />
-
-          {/* Filter by Game Themes with MultiSelect */}
-          <MultiSelect
-            size="md"
-            label="Themes"
-            maxDropdownHeight={200}
-            placeholder={selectedThemes.length === 0 ? "Choose a Theme" : ""}
-            checkIconPosition="left"
-            scrollAreaProps={{
-              type: "auto",
-              scrollbarSize: 10,
-              scrollbars: "y",
-              classNames: { scrollbar: classes.scrollBar },
-            }}
-            styles={{
-              label: {
-                color: "white",
-                fontFamily: "Noto Sans",
-                fontSize: "20px",
-                fontWeight: 300,
-              },
-              pill: {
-                backgroundColor: "#b6becaff",
-                fontWeight: 500,
-                fontFamily: "Noto Sans",
-                color: "black",
-              },
-            }}
-            data={[
-              { value: "action", label: "Action" },
-              { value: "adventure", label: "Adventure" },
-              { value: "business", label: "Business" },
-              { value: "comedy", label: "Comedy" },
-              { value: "educational", label: "Educational" },
-              { value: "erotic", label: "Erotic" },
-              { value: "fantasy", label: "Fantasy" },
-              { value: "historical", label: "Historical" },
-              { value: "horror", label: "Horror" },
-              { value: "kids", label: "Kids" },
-              { value: "mystery", label: "Mystery" },
-              { value: "non-fiction", label: "Non-Fiction" },
-              { value: "open-world", label: "Open-World" },
-              { value: "party", label: "Party" },
-              { value: "romance", label: "Romance" },
-              { value: "sandbox", label: "Sandbox" },
-              { value: "science-fiction", label: "Science-Fiction" },
-              { value: "stealth", label: "Stealth" },
-              { value: "survival", label: "Survival" },
-              { value: "thriller", label: "Thriller" },
-              { value: "warfare", label: "Warfare" },
-            ]}
-            value={draftThemes}
-            onChange={setDraftThemes}
-            className={classes.filterSelect}
-            mb="md"
-          />
-
-          {/* Filter by Game Modes with MultiSelect */}
-          <MultiSelect
-            size="md"
-            label="Game Modes"
-            placeholder={selectedModes.length === 0 ? "Choose a Mode" : ""}
-            maxDropdownHeight={200}
-            checkIconPosition="left"
-            scrollAreaProps={{
-              type: "auto",
-              scrollbarSize: 10,
-              scrollbars: "y",
-              classNames: { scrollbar: classes.scrollBar },
-            }}
-            styles={{
-              label: {
-                color: "white",
-                fontFamily: "Noto Sans",
-                fontSize: "20px",
-                fontWeight: 300,
-              },
-              pill: {
-                backgroundColor: "#b6becaff",
-                fontWeight: 500,
-                fontFamily: "Noto Sans",
-                color: "black",
-              },
-            }}
-            data={[
-              { value: "single-player", label: "Single Player" },
-              { value: "multiplayer", label: "Multiplayer" },
-              { value: "co-operative", label: "Co-operative" },
-              { value: "battle-royale", label: "Battle Royale" },
-              { value: "split-screen", label: "Split Screen" },
-              { value: "massively-multiplayer-online-mmo", label: "MMO" },
-            ]}
-            value={draftModes}
-            onChange={setDraftModes}
-            className={classes.filterSelect}
-            mb="md"
-          />
-
-          {/* Filter by Platforms with MultiSelect */}
-          <MultiSelect
-            size="md"
-            label="Platforms"
-            placeholder={
-              selectedPlatforms.length === 0 ? "Choose a Platform" : ""
-            }
-            maxDropdownHeight={200}
-            checkIconPosition="left"
-            scrollAreaProps={{
-              type: "auto",
-              scrollbarSize: 10,
-              scrollbars: "y",
-              classNames: { scrollbar: classes.scrollBar },
-            }}
-            styles={{
-              label: {
-                color: "white",
-                fontFamily: "Noto Sans",
-                fontSize: "20px",
-                fontWeight: 300,
-              },
-              pill: {
-                backgroundColor: "#b6becaff",
-                fontWeight: 500,
-                fontFamily: "Noto Sans",
-                color: "black",
-              },
-            }}
-            data={[
-              { value: "ps5", label: "PlayStation 5" },
-              { value: "series-x-s", label: "Xbox Series X/S" },
-              { value: "win", label: "PC (Windows)" },
-              { value: "switch-2", label: "Nintendo Switch 2" },
-              { value: "mac", label: "Mac" },
-              { value: "linux", label: "Linux" },
-              { value: "ps4", label: "PlayStation 4" },
-              { value: "xboxone", label: "Xbox One" },
-              { value: "switch", label: "Nintendo Switch" },
-              { value: "android", label: "Android" },
-              { value: "ios", label: "IOS" },
-              { value: "psvita", label: "PlayStation Vita" },
-              { value: "psp", label: "PlayStation Portable" },
-              { value: "3ds", label: "Nintendo 3DS" },
-              { value: "ps3", label: "PlayStation 3" },
-              { value: "xbox360", label: "Xbox 360" },
-              { value: "wii", label: "Wii" },
-              { value: "wiiu", label: "Wii U" },
-              { value: "ds", label: "Nintendo DS" },
-              { value: "nes", label: "NES" },
-              { value: "ngc", label: "GameCube" },
-              { value: "n64", label: "Nintendo 64" },
-              { value: "snes", label: "SNES" },
-            ]}
-            value={draftPlatforms}
-            onChange={setDraftPlatforms}
-            className={classes.filterSelect}
-            mb="md"
-          />
-
-          <Stack gap="sm">
-            <div
-              style={{
-                borderTop: "1px solid #6c6c6c",
-                paddingTop: "0.5rem",
-                gap: "0.5rem",
-              }}
+            <SimpleGrid
+              cols={{ base: 1, sm: 2 }}
+              spacing={{ base: "md", sm: "lg" }}
+              verticalSpacing="md"
             >
-              <Button
-                fullWidth
-                variant="filled"
-                color="red"
-                leftSection={<RefreshCcw size={18} />}
-                mb="sm"
-                mt="md"
-                onClick={handleClearFilters}
-              >
-                Clear Filters
-              </Button>
+              {/* Filter by Game Type with MultiSelect */}
+              <MultiSelect
+                size="md"
+                label="Game Types"
+                maxDropdownHeight={200}
+                placeholder={selectedType.length === 0 ? "Choose a Type" : ""}
+                checkIconPosition="left"
+                scrollAreaProps={{
+                  type: "auto",
+                  scrollbarSize: 10,
+                  scrollbars: "y",
+                  classNames: { scrollbar: classes.scrollBar },
+                }}
+                styles={{
+                  label: {
+                    color: "white",
+                    fontFamily: "Noto Sans",
+                    fontSize: "16px",
+                    fontWeight: 300,
+                  },
+                  pill: {
+                    backgroundColor: "#b6becaff",
+                    fontWeight: 500,
+                    fontFamily: "Noto Sans",
+                    color: "black",
+                  },
+                }}
+                data={[
+                  { value: "Main Game", label: "Main Game" },
+                  { value: "Expansion", label: "Expansion" },
+                  {
+                    value: "Standalone Expansion",
+                    label: "Standalone Expansions",
+                  },
+                  { value: "Remake", label: "Remake" },
+                  { value: "Remaster", label: "Remaster" },
+                  { value: "Bundle", label: "Bundle" },
+                  { value: "Port", label: "Port" },
+                  { value: "Spin-off", label: "Spin-off" },
+                  { value: "Update", label: "Update" },
+                ]}
+                value={draftType}
+                onChange={setDraftType}
+                className={classes.filterSelect}
+                mb="md"
+              />
 
-              <Button
-                fullWidth
-                variant="filled"
-                color="blue"
-                onClick={handleApplyFilters}
-              >
-                Apply Filters
-              </Button>
-            </div>
-          </Stack>
+              {/* Filter by Game Genres with MultiSelect */}
+              <MultiSelect
+                size="md"
+                label="Genres"
+                maxDropdownHeight={200}
+                placeholder={
+                  selectedGenres.length === 0 ? "Choose a Genre" : ""
+                }
+                checkIconPosition="left"
+                scrollAreaProps={{
+                  type: "auto",
+                  scrollbarSize: 10,
+                  scrollbars: "y",
+                  classNames: { scrollbar: classes.scrollBar },
+                }}
+                styles={{
+                  label: {
+                    color: "white",
+                    fontFamily: "Noto Sans",
+                    fontSize: "16px",
+                    fontWeight: 300,
+                  },
+                  pill: {
+                    backgroundColor: "#b6becaff",
+                    fontWeight: 500,
+                    fontFamily: "Noto Sans",
+                    color: "black",
+                  },
+                }}
+                data={[
+                  { value: "adventure", label: "Adventure" },
+                  { value: "arcade", label: "Arcade" },
+                  { value: "card-and-board game", label: "Card & Board Game" },
+                  { value: "fighting", label: "Fighting" },
+                  {
+                    value: "hack-and-slash-beat-em-up",
+                    label: "Hack and Slash/Beat em Up",
+                  },
+                  { value: "indie", label: "Indie" },
+                  { value: "moba", label: "MOBA" },
+                  { value: "music", label: "Music" },
+                  { value: "platform", label: "Platform" },
+                  { value: "point-and-click", label: "Point and Click" },
+                  { value: "puzzle", label: "Puzzle" },
+                  { value: "quiz-trivia", label: "Quiz/Trivia" },
+                  { value: "racing", label: "Racing" },
+                  {
+                    value: "real-time-strategy-rts",
+                    label: "Real Time Strategy (RTS)",
+                  },
+                  { value: "role-playing-rpg", label: "Role-Playing (RPG)" },
+                  { value: "shooter", label: "Shooter" },
+                  { value: "simulator", label: "Simulator" },
+                  { value: "sport", label: "Sports" },
+                  { value: "strategy", label: "Strategy" },
+                  { value: "tactical", label: "Tactical" },
+                  {
+                    value: "turn-based-strategy-tbs",
+                    label: "Turn-Based Strategy (TBS)",
+                  },
+                ]}
+                value={draftGenres}
+                onChange={setDraftGenres}
+                className={classes.filterSelect}
+                mb="md"
+              />
+            </SimpleGrid>
+          </Box>
+
+          <Divider color="dark.4" />
+
+          <Box>
+            <Text fw={600} size="sm" mb={4}>
+              Gameplay
+            </Text>
+            <Text size="xs" c="dimmed" mb="md">
+              Choose your preferred game modes and platforms.
+            </Text>
+
+            <SimpleGrid
+              cols={{ base: 1, sm: 2 }}
+              spacing={{ base: "md", sm: "lg" }}
+              verticalSpacing="md"
+            >
+              {/* Filter by Game Modes with MultiSelect */}
+              <MultiSelect
+                size="md"
+                label="Game Modes"
+                placeholder={selectedModes.length === 0 ? "Choose a Mode" : ""}
+                maxDropdownHeight={200}
+                checkIconPosition="left"
+                scrollAreaProps={{
+                  type: "auto",
+                  scrollbarSize: 10,
+                  scrollbars: "y",
+                  classNames: { scrollbar: classes.scrollBar },
+                }}
+                styles={{
+                  label: {
+                    color: "white",
+                    fontFamily: "Noto Sans",
+                    fontSize: "16px",
+                    fontWeight: 300,
+                  },
+                  pill: {
+                    backgroundColor: "#b6becaff",
+                    fontWeight: 500,
+                    fontFamily: "Noto Sans",
+                    color: "black",
+                  },
+                }}
+                data={[
+                  { value: "single-player", label: "Single Player" },
+                  { value: "multiplayer", label: "Multiplayer" },
+                  { value: "co-operative", label: "Co-operative" },
+                  { value: "battle-royale", label: "Battle Royale" },
+                  { value: "split-screen", label: "Split Screen" },
+                  { value: "massively-multiplayer-online-mmo", label: "MMO" },
+                ]}
+                value={draftModes}
+                onChange={setDraftModes}
+                className={classes.filterSelect}
+                mb="md"
+              />
+
+              {/* Filter by Platforms with MultiSelect */}
+              <MultiSelect
+                size="md"
+                label="Platforms"
+                placeholder={
+                  selectedPlatforms.length === 0 ? "Choose a Platform" : ""
+                }
+                maxDropdownHeight={200}
+                checkIconPosition="left"
+                scrollAreaProps={{
+                  type: "auto",
+                  scrollbarSize: 10,
+                  scrollbars: "y",
+                  classNames: { scrollbar: classes.scrollBar },
+                }}
+                styles={{
+                  label: {
+                    color: "white",
+                    fontFamily: "Noto Sans",
+                    fontSize: "16px",
+                    fontWeight: 300,
+                  },
+                  pill: {
+                    backgroundColor: "#b6becaff",
+                    fontWeight: 500,
+                    fontFamily: "Noto Sans",
+                    color: "black",
+                  },
+                }}
+                data={[
+                  { value: "ps5", label: "PlayStation 5" },
+                  { value: "series-x-s", label: "Xbox Series X/S" },
+                  { value: "win", label: "PC (Windows)" },
+                  { value: "switch-2", label: "Nintendo Switch 2" },
+                  { value: "mac", label: "Mac" },
+                  { value: "linux", label: "Linux" },
+                  { value: "ps4", label: "PlayStation 4" },
+                  { value: "xboxone", label: "Xbox One" },
+                  { value: "switch", label: "Nintendo Switch" },
+                  { value: "android", label: "Android" },
+                  { value: "ios", label: "IOS" },
+                  { value: "psvita", label: "PlayStation Vita" },
+                  { value: "psp", label: "PlayStation Portable" },
+                  { value: "3ds", label: "Nintendo 3DS" },
+                  { value: "ps3", label: "PlayStation 3" },
+                  { value: "xbox360", label: "Xbox 360" },
+                  { value: "wii", label: "Wii" },
+                  { value: "wiiu", label: "Wii U" },
+                  { value: "ds", label: "Nintendo DS" },
+                  { value: "nes", label: "NES" },
+                  { value: "ngc", label: "GameCube" },
+                  { value: "n64", label: "Nintendo 64" },
+                  { value: "snes", label: "SNES" },
+                ]}
+                value={draftPlatforms}
+                onChange={setDraftPlatforms}
+                className={classes.filterSelect}
+                mb="md"
+              />
+            </SimpleGrid>
+          </Box>
+
+          <div className={classes.buttonContainer}>
+            <Button
+              fullWidth
+              variant="filled"
+              color="red"
+              leftSection={<RefreshCcw size={18} />}
+              onClick={handleClearFilters}
+            >
+              Clear Filters
+            </Button>
+
+            <Button
+              fullWidth
+              variant="filled"
+              color="blue"
+              onClick={handleApplyFilters}
+            >
+              Apply Filters
+            </Button>
+          </div>
         </Stack>
-      </Drawer>
+      </Modal>
     </div>
   );
 }

@@ -9,17 +9,15 @@ import {
   Stack,
   Button,
   Text,
-  Paper,
-  SimpleGrid,
-  Image,
-  Fieldset,
-  Badge,
   LoadingOverlay,
   Textarea,
   Select,
   Rating,
   NumberInput,
   Divider,
+  Image,
+  Badge,
+  VisuallyHidden,
 } from "@mantine/core";
 
 import { DatePickerInput } from "@mantine/dates";
@@ -30,7 +28,6 @@ import {
   Check,
   Pause,
   SaveAll,
-  Star,
   Trophy,
   Play,
   PowerOff,
@@ -41,6 +38,7 @@ import {
   Backpack,
 } from "lucide-react";
 
+import PlaceHolderImage from "../../../../public/no-cover-image.png";
 import classes from "./AddToLibrary.module.css";
 
 interface AddToLibraryModalProps {
@@ -168,7 +166,7 @@ export default function AddToLibraryModal({
               game.platforms?.map((platform: any) => platform.name) || [],
             platform: platform,
 
-            coverImage: game.cover.url,
+            coverImage: game.cover.url.replace("t_thumb", "t_1080p"),
             releaseDate: game.first_release_date
               ? new Date(game.first_release_date * 1000).toLocaleDateString()
               : null,
@@ -178,7 +176,7 @@ export default function AddToLibraryModal({
             platinum: isPlatinum,
             wishlist: isWishlist,
             rating: rating,
-            hoursPLayed: hours,
+            hoursPlayed: hours,
             startingDate: startingDate,
             completionDate: completionDate,
             notes: notes,
@@ -204,55 +202,82 @@ export default function AddToLibraryModal({
     }
   };
 
+  // Retrieve the release year of the selected game that is to be edited
+  const releaseYear = activeGame?.releaseDate
+    ? new Date(activeGame.releaseDate).getFullYear()
+    : activeGame?.first_release_date
+      ? new Date(activeGame.first_release_date * 1000).getFullYear()
+      : null;
+
   return (
     <Modal.Root
       opened={opened}
       onClose={onClose}
       centered
-      size="xl"
+      size="lg"
       fullScreen={isMobile}
     >
       <Modal.Overlay />
 
       <Modal.Content>
-        <Modal.Header className={classes.header}>
-          <div className={classes.modalHeaderContent}>
-            {activeGame.cover.url && (
-              <img
-                src={activeGame.cover.url}
-                alt={activeGame.title}
-                className={classes.gameCover}
-              />
-            )}
+        <Modal.Header className={classes.modalHeader}>
+          <VisuallyHidden></VisuallyHidden>
 
-            <div className={classes.gameInfo}>
-              <Modal.Title className={classes.gameTitle}>
-                {activeGame?.name || "Edit Game Info"}
-              </Modal.Title>
+          <Group
+            gap="md"
+            wrap="nowrap"
+            align="center"
+            className={classes.modalGameHeader}
+          >
+            <Image
+              src={
+                game.cover
+                  ? `https:${game.cover.url.replace("t_thumb", "t_1080p")}`
+                  : PlaceHolderImage.src
+              }
+              alt={activeGame?.title || "Game cover"}
+              className={classes.headerCover}
+              radius="md"
+              fit="cover"
+            />
+
+            <Stack gap={5} style={{ flex: 1, minWidth: 0 }}>
+              <Text className={classes.headerGameTitle} lineClamp={2}>
+                {activeGame?.name || "Edit Game"}
+              </Text>
 
               <Group gap={5}>
-                <div className={classes.gameDetails}>
-                  <Text size="xs" c="dimmed" ff="Inter">
-                    {game.involved_companies?.length
-                      ? game.involved_companies
-                          .filter((company: any) => company.developer)
-                          .map((company: any) => company.company?.name)
-                          .filter(Boolean)
-                          .join(", ") || "N/A"
-                      : "N/A"}
-                  </Text>
-                </div>
-
-                {activeGame?.first_release_date && (
-                  <Text size="xs" c="dimmed" ff="Inter">
-                    {new Date(
-                      activeGame.first_release_date * 1000,
-                    ).getFullYear()}
+                {releaseYear && (
+                  <Text size="sm" c="dimmed">
+                    {releaseYear}
                   </Text>
                 )}
+
+                <Text size="xs" c="dimmed" ff="Inter">
+                  •
+                </Text>
+
+                {/* <Text size="sm" c="dimmed">
+                  {game?.genres[0]}
+                </Text> */}
+
+                <Text size="sm" c="dimmed">
+                  {game.involved_companies?.length
+                    ? game.involved_companies
+                        .filter((company: any) => company.developer)
+                        .map((company: any) => company.company?.name)
+                        .filter(Boolean)
+                        .join(", ") || "N/A"
+                    : "N/A"}
+                </Text>
               </Group>
-            </div>
-          </div>
+
+              <Text size="sm" c="dimmed">
+                Add game to your library
+              </Text>
+            </Stack>
+          </Group>
+
           <Modal.CloseButton />
         </Modal.Header>
 
@@ -366,7 +391,7 @@ export default function AddToLibraryModal({
                 className={classes.platformSelect}
                 size="md"
                 required
-                label="Platform Played"
+                label="Platform Played On"
                 placeholder="Select"
                 data={(game?.platforms ?? []).map(
                   (plat: { id: number; name: string }) => ({
@@ -459,7 +484,13 @@ export default function AddToLibraryModal({
             />
           </Stack>
 
-          <Divider color="dimmed" mt="md" />
+          <Divider
+            styles={{ label: { color: "white" } }}
+            labelPosition="center"
+            color="#424143"
+            mt="md"
+          />
+
           {/* Footer */}
           <div className={classes.footer}>
             <Button

@@ -17,8 +17,10 @@ import {
   Button,
   ActionIcon,
   EmptyState,
+  ThemeIcon,
+  Text,
 } from "@mantine/core";
-import { Trash2, Gamepad } from "lucide-react";
+import { Trash2, Gamepad, LibraryBig } from "lucide-react";
 
 import classes from "./library.module.css";
 import GameCard from "@/components/Cards/GameCard/GameCard";
@@ -39,7 +41,7 @@ export default function Library() {
   const [filterWishlist, setFilterWishlist] = useState(false);
   const [sortOption, setSortOption] = useState("release_date_newest");
 
-  const isMobile = useMediaQuery("(max-width: 646px)");
+  const isMobile = useMediaQuery("(max-width: 530px)");
   const router = useRouter();
   const [search, setSearch] = useState("");
 
@@ -170,99 +172,85 @@ export default function Library() {
   return (
     <div className={classes.background}>
       <div className={classes.wrapper}>
-        <div className={classes.libraryHeader}>
-          <div className={classes.titleLogo}>
-            <h2 className={classes.title}>Your Library</h2>
+        <div className={classes.titleDescriptionSection}>
+          <div className={classes.pageHeading}>
+            <ThemeIcon
+              className={classes.sectionIcon}
+              size={isMobile ? 40 : 50}
+              radius="md"
+              style={{
+                color: "#35c9b2",
+                backgroundColor: "rgba(65, 246, 186, 0.13)",
+              }}
+            >
+              <LibraryBig size={28} strokeWidth={2.2} />
+            </ThemeIcon>
+
+            <h1 className={classes.titleText}>Your Library</h1>
           </div>
-          <p className={classes.subtitle}>
-            Manage your collection and track your progress.
-          </p>
+
+          <Text className={classes.description}>
+            View and manage all the games in your library.
+          </Text>
         </div>
 
-        <div className={classes.toolbar}>
-          <div className={classes.searchContainer}>
-            <GamePageSearch
-              size="lg"
-              radius="md"
-              value={search}
-              onChange={setSearch}
-            />
-          </div>
+        {/* Search and actions */}
+        <div className={classes.toolbarContainer}>
+          <div className={classes.toolbar}>
+            <div className={classes.toolbarTop}>
+              <div className={classes.searchContainer}>
+                <GamePageSearch
+                  size="lg"
+                  radius="md"
+                  value={search}
+                  onChange={setSearch}
+                />
+              </div>
 
-          <div className={classes.actionRow}>
-            <div className={classes.sortContainer}>
-              {/* Sort By Dropdown */}
-              <Select
-                className={classes.filterDropdown}
-                size="lg"
-                variant="filled"
-                placeholder="Select an option"
-                checkIconPosition="left"
-                data={[
-                  { value: "alphabetical", label: "Alphabetical (A-Z)" },
-                  {
-                    value: "alphabetical_reverse",
-                    label: "Alphabetical (Z-A)",
-                  },
-                  {
-                    value: "release_date_newest",
-                    label: "Release Date (Newest)",
-                  },
-                  {
-                    value: "release_date_oldest",
-                    label: "Release Date (Oldest)",
-                  },
-                  { value: "rating_high", label: "Your Rating (High-Low)" },
-                  {
-                    value: "rating_low",
-                    label: "Your Rating (Low-High)",
-                  },
-                  { value: "hours_high", label: "Hours Played (High-Low)" },
-                  { value: "hours_low", label: "Hours Played (Low-High)" },
-                ]}
-                value={sortOption}
-                onChange={(value) => setSortOption(value || "recent")}
-              />
-            </div>
+              <div className={classes.toolbarButtons}>
+                <RemoveGameModal
+                  opened={opened}
+                  onClose={close}
+                  libraryGames={games}
+                />
 
-            <div className={classes.filterContainer}>
-              <div className={classes.removeButtonContainer}>
-                <ActionIcon
-                  size="input-lg"
+                <Button
+                  className={classes.removeButton}
+                  fullWidth
+                  size="lg"
                   variant="outline"
                   color="#e72a2a"
                   onClick={open}
+                  leftSection={<Trash2 size={22} />}
                 >
-                  <Trash2 size={25} />
-                </ActionIcon>
-              </div>
+                  Remove
+                </Button>
 
-              <LibraryFilters
-                className={classes.filterButton}
-                size={isMobile ? "input-lg" : "lg"}
-                variant={isMobile ? "small" : "default"}
-                buttonVariant={isMobile ? "outline" : "filled"}
-                totalGames={totalGames}
-                status={selectedStatus}
-                ratedOnly={filterRating}
-                platinumOnly={filterPlatinum}
-                wishlistOnly={filterWishlist}
-                platform={selectedPlatform}
-                platforms={availablePlatforms}
-                onStatusChange={setSelectedStatus}
-                onRatedChange={setFilterRating}
-                onPlatinumChange={setFilterPlatinum}
-                onWishlistChange={setFilterWishlist}
-                onPlatformChange={setSelectedPlatform}
-              />
+                <LibraryFilters
+                  className={classes.filterButton}
+                  size="lg"
+                  variant="default"
+                  buttonVariant="outline"
+                  totalGames={totalGames}
+                  status={selectedStatus}
+                  ratedOnly={filterRating}
+                  platinumOnly={filterPlatinum}
+                  wishlistOnly={filterWishlist}
+                  platform={selectedPlatform}
+                  platforms={availablePlatforms}
+                  sortOption={sortOption}
+                  onStatusChange={setSelectedStatus}
+                  onRatedChange={setFilterRating}
+                  onPlatinumChange={setFilterPlatinum}
+                  onWishlistChange={setFilterWishlist}
+                  onPlatformChange={setSelectedPlatform}
+                  onSortChange={(value) =>
+                    setSortOption(value ?? "release_date_newest")
+                  }
+                />
+              </div>
             </div>
           </div>
-
-          <RemoveGameModal
-            opened={opened}
-            onClose={close}
-            libraryGames={games}
-          />
         </div>
 
         {filteredGames.length > 0 && (
@@ -275,7 +263,7 @@ export default function Library() {
             />
 
             <SimpleGrid
-              cols={{ base: 2, xs: 2, sm: 3, md: 4, lg: 5, xl: 5 }}
+              cols={{ base: 2, xs: 2, md: 4, lg: 6, xl: 6 }}
               spacing="lg"
               verticalSpacing="xl"
               className={classes.responsiveGrid}

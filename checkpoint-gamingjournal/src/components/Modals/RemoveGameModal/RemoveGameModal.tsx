@@ -76,6 +76,7 @@ export default function RemoveGameModal({
       centered
       size="xl"
       radius="md"
+      fullScreen={isMobile}
       closeOnClickOutside={!removing}
       closeOnEscape={!removing}
     >
@@ -104,7 +105,7 @@ export default function RemoveGameModal({
         </Modal.Header>
 
         <Modal.Body p={isMobile ? "sm" : "md"}>
-          <ScrollArea h={isMobile ? 400 : 450} scrollbars="y">
+          <ScrollArea h={isMobile ? 900 : 450} scrollbars="y">
             <SimpleGrid
               cols={isMobile ? 2 : 4}
               spacing="md"

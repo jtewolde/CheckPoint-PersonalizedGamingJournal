@@ -10,7 +10,8 @@ import ActiveFilters from "@/components/Filters/ActiveFilters/ActiveFilters";
 import GameSkeletonCard from "@/components/Cards/GameCard/GameSkeletonCard";
 import GameCard from "@/components/Cards/GameCard/GameCard";
 
-import { Text, SimpleGrid, Pagination, Select } from "@mantine/core";
+import { Text, SimpleGrid, Pagination, Select, ThemeIcon } from "@mantine/core";
+import { Flame } from "lucide-react";
 
 import classes from "./Trending.module.css";
 
@@ -58,7 +59,7 @@ export default function TrendingPage() {
     selectedPlatform,
   ]);
 
-  // Fetch the
+  // Fetch the trending games from the IGDB API
   useEffect(() => {
     const fetchTrendingGames = async () => {
       try {
@@ -118,7 +119,19 @@ export default function TrendingPage() {
       <div className={classes.mainContent}>
         <div className={classes.headerSection}>
           <div className={classes.titleDescriptionSection}>
-            <div className={classes.titleLogo}>
+            <div className={classes.pageHeading}>
+              <ThemeIcon
+                className={classes.sectionIcon}
+                size={isMobile ? 40 : 50}
+                radius="md"
+                style={{
+                  color: "#ff8652",
+                  backgroundColor: "rgba(255, 134, 82, 0.13)",
+                }}
+              >
+                <Flame size={28} strokeWidth={2.2} />
+              </ThemeIcon>
+
               <h1 className={classes.titleText}>Trending Games</h1>
             </div>
 
@@ -183,11 +196,12 @@ export default function TrendingPage() {
 
               <div className={classes.filterContainer}>
                 <GameFilters
-                  className={classes.gameFilters}
-                  variant={isMobile ? "small" : "default"}
+                  className={classes.filterButton}
                   size={isMobile ? "input-lg" : "lg"}
-                  radius="md"
+                  variant={isMobile ? "small" : "default"}
+                  buttonVariant="outline"
                   totalGames={total}
+                  color="indigo"
                   sortOption={sortOption}
                   selectedType={selectedType}
                   selectedGenres={selectedGenre}
@@ -207,10 +221,6 @@ export default function TrendingPage() {
         </div>
 
         <div className={classes.resultsContainer}>
-          <Text className={classes.resultsText}>
-            Showing {filteredGames.length} of {total.toLocaleString()} games
-          </Text>
-
           <ActiveFilters
             selectedTypes={selectedType}
             selectedGenres={selectedGenre}

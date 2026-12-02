@@ -13,12 +13,12 @@ import {
   Group,
   Menu,
   OverflowList,
-  Spoiler,
 } from "@mantine/core";
 
 import { modals } from "@mantine/modals";
 
-import PlaySessionModal from "../../Modals/PlaySessionModal/SessionModal";
+import PlaySessionModal from "../../Modals/SessionModal/SessionModal";
+import SessionDetailsModal from "@/components/Modals/SessionDetailsModal/SessionDetailsModal";
 import { PlaySession } from "@/app/types/PlaySession";
 
 import {
@@ -44,21 +44,23 @@ import classes from "./SessionCard.module.css";
 type SessionCardVariant = "dashboard" | "sessions" | "compact";
 
 // Define the props for the PlaySessionCard component
-interface PlaySessionCardProps {
+interface SessionCardProps {
   session: PlaySession;
   variant?: SessionCardVariant;
   color?: string;
 }
 
-export default function PlaySessionCard({
+export default function SessionCard({
   session,
   variant = "sessions",
   color,
-}: PlaySessionCardProps) {
+}: SessionCardProps) {
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);
+  const [detailsOpened, { open: openDetails, close: closeDetails }] =
+    useDisclosure(false);
 
   const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -204,7 +206,7 @@ export default function PlaySessionCard({
               : classes.sessions
         }`}
         style={{
-          borderLeft: `5px solid ${color || "#c7c7c7"}`,
+          borderLeft: `5px solid ${color || "transparent"}`,
         }}
       >
         {/* COVER IMAGE */}
@@ -245,7 +247,7 @@ export default function PlaySessionCard({
               <Menu.Dropdown onClick={(e) => e.stopPropagation()}>
                 <Menu.Item
                   leftSection={<Eye size={20} />}
-                  onClick={handleViewSession}
+                  onClick={openDetails}
                 >
                   View Session
                 </Menu.Item>
@@ -280,6 +282,12 @@ export default function PlaySessionCard({
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
+
+            <SessionDetailsModal
+              opened={detailsOpened}
+              onClose={closeDetails}
+              session={session}
+            />
           </div>
 
           {/* SESSION METADATA */}
@@ -296,10 +304,14 @@ export default function PlaySessionCard({
               </Text>
             </Group>
 
-            {session.mood && (
+            {session?.mood && (
               <Group gap={5}>
                 <Smile size={14} />
-                <Text className={classes.mood}>{session.mood.join(", ")}</Text>
+                <Text className={classes.mood}>
+                  {Array.isArray(session?.mood)
+                    ? session.mood.join(", ")
+                    : session?.mood || ""}
+                </Text>
               </Group>
             )}
           </Group>
@@ -343,8 +355,6 @@ export default function PlaySessionCard({
       <PlaySessionModal
         opened={opened}
         onClose={close}
-        gameId={session.gameId}
-        gameName={session.gameName}
         session={session}
         onSuccess={() => {
           close();

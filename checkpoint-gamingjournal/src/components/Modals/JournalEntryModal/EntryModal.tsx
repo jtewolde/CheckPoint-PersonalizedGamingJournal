@@ -15,15 +15,17 @@ import {
   Group,
   Chip,
   Pill,
+  Image,
 } from "@mantine/core";
 
 import { JournalEntry } from "@/app/types/JournalEntry";
+import { Game } from "@/app/types/Game";
 
 import { TAG_CATEGORIES } from "@/hooks/getTagsCategories";
 
 import { toast } from "react-toastify";
 
-import { NotebookPen, Gamepad2, Captions, LibraryBig } from "lucide-react";
+import { NotebookPen, Captions, LibraryBig } from "lucide-react";
 
 import classes from "./EntryModal.module.css";
 
@@ -31,8 +33,7 @@ import classes from "./EntryModal.module.css";
 type JournalEntryModalProps = {
   opened: boolean;
   onClose: () => void;
-  gameId?: string;
-  gameName?: string;
+  selectedGame?: Game | null;
   entry?: JournalEntry | null;
   onSuccess?: (Entry: JournalEntry) => void;
   onEntryCreated?: () => void;
@@ -41,8 +42,7 @@ type JournalEntryModalProps = {
 export default function JournalEntryModal({
   opened,
   onClose,
-  gameId,
-  gameName,
+  selectedGame,
   entry,
   onSuccess,
   onEntryCreated,
@@ -57,42 +57,23 @@ export default function JournalEntryModal({
   const [loading, setLoading] = useState(false);
   const isMobile = useMediaQuery("(max-width: 650px)");
 
-  // State variables to hold selected game and user's game library for the select dropdown in the modal
-  const [selectedGameName, setSelectedGameName] = useState(gameName || "");
-  const [gameCover, setGameCover] = useState("");
-  const [selectedGameId, setSelectedGameId] = useState(gameId || "");
-  const [userGames, setUserGames] = useState<any[]>([]);
+  // Selected game information
+  const selectedGameId = selectedGame?.gameId ?? entry?.gameId ?? "";
+  const selectedGameName = selectedGame?.title ?? entry?.gameName ?? "";
+  const selectedGameCover = selectedGame?.coverImage ?? entry?.coverImage ?? "";
 
-  // Fetch the user's library of games to populate the select dropdown
-  useEffect(() => {
-    if (!gameId && opened) {
-      const fetchUserGames = async () => {
-        setLoading(true);
-        try {
-          const token = localStorage.getItem("bearer_token"); // Retrieve Bearer Token
-          const res = await fetch("/api/library", {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-          });
+  // Game metadata
+  const releaseYear = selectedGame?.releaseDate
+    ? new Date(selectedGame.releaseDate).getFullYear()
+    : null;
 
-          if (!res.ok) {
-            throw new Error("Failed to fetch user library");
-          }
-
-          const data = await res.json();
-          setUserGames(data.games); // Store the games in state
-        } catch (error) {
-          console.error("Error fetching user library:", error);
-        } finally {
-          setLoading(false); // Hide loading overlay after fetching data
-        }
-      };
-      fetchUserGames();
-    }
-  }, [opened, gameId]);
+  // Reset form fields
+  const resetForm = () => {
+    setTitle("");
+    setContent("");
+    setEntryType("");
+    setTags([]);
+  };
 
   // Update selected game name and ID when the modal is opened with a specific game, or when the library game data changes
   // Populate form when editing an existing entry
@@ -102,42 +83,17 @@ export default function JournalEntryModal({
       setContent(entry.content || "");
       setEntryType(entry.entryType || "");
       setTags(entry.tags || []);
-
-      setSelectedGameId(entry.gameId || "");
-      setSelectedGameName(entry.gameName || "");
-
-      // If journal entry has a cover image, use the existing one,
-      // Otherwise, find the matching game from library and set cover image for entry
-      if (entry.coverImage) {
-        setGameCover(entry.coverImage);
-      } else {
-        const matchingGame = userGames.find(
-          (game) => game.gameId === entry.gameId,
-        );
-
-        if (matchingGame?.coverImage) {
-          setGameCover(matchingGame.coverImage);
-        }
-      }
+    } else {
+      resetForm();
     }
-
-    // Reset form when creating a new entry
-    if (opened && !entry) {
-      setTitle("");
-      setContent("");
-      setEntryType("");
-      setTags([]);
-
-      setSelectedGameId(gameId || "");
-      setSelectedGameName(gameName || "");
-      setGameCover("");
-    }
-  }, [opened, entry, gameId, gameName, userGames]);
+  }, [opened, entry]);
 
   // Function to handle creating or updating a journal entry
   // This will involve opening a modal with a form to input play session details such as duration and notes,
   // and then making an API call to save the play session to the database and associate it with the game and user's library.
   const handleSubmit = async () => {
+    const isEditing = !!entry;
+
     try {
       setLoading(true);
       // Validate required fields and show error toast if any are missing
@@ -148,7 +104,6 @@ export default function JournalEntryModal({
 
       // Receive session token for authenication and determine if play session is being edited or not
       const token = localStorage.getItem("bearer_token");
-      const isEditing = !!entry;
 
       // Create custom URL for updating or creating play session
       const url = isEditing ? `/api/journal/${entry._id}` : `/api/journal`;
@@ -164,7 +119,7 @@ export default function JournalEntryModal({
         body: JSON.stringify({
           gameID: String(selectedGameId),
           gameName: selectedGameName,
-          coverImage: gameCover,
+          coverImage: selectedGameCover,
           title,
           content,
           entryType,
@@ -179,7 +134,9 @@ export default function JournalEntryModal({
 
       // Show success toast and reset form fields after successful logging
       toast.success(
-        isEditing ? "Journal Entry updated!" : "Journal Entry created!",
+        isEditing
+          ? "Journal entry updated successfully!"
+          : "Journal entry created successfully!",
       );
       setTitle("");
       setContent("");
@@ -219,255 +176,236 @@ export default function JournalEntryModal({
   };
 
   return (
-    <Modal
+    <Modal.Root
       opened={opened}
       onClose={onClose}
-      size={900}
+      size="xl"
       fullScreen={isMobile}
-      title={gameId ? `${gameName} - Journal Entry` : `Create Journal Entry`}
       centered
-      withCloseButton
       withinPortal
-      styles={{
-        title: {
-          fontWeight: 700,
-          fontFamily: "Inter",
-          fontSize: "1.1rem",
-          color: "white",
-        },
-        header: {
-          marginBottom: "10px",
-        },
-      }}
     >
-      {/* ✅ LOADING OVERLAY */}
-      <LoadingOverlay
-        visible={loading}
-        overlayProps={{ radius: "sm", blur: 2 }}
-        loaderProps={{ size: "lg", color: "white", type: "oval" }}
-      />
+      <Modal.Overlay />
 
-      <Stack gap="md">
-        <div className={classes.fieldRow}>
-          {entry ? (
-            <TextInput
-              className={classes.gameSelect}
-              size="md"
-              label="Game"
-              description="Game you're creating an entry for"
-              required
-              value={selectedGameName}
-              readOnly
-              leftSection={<Gamepad2 size={20} />}
+      <Modal.Content>
+        <Modal.Header className={classes.modalHeader}>
+          <Group
+            gap="md"
+            wrap="nowrap"
+            align="center"
+            className={classes.modalGameHeader}
+          >
+            <Image
+              src={selectedGameCover.replace("t_thumb", "t_1080p") || undefined}
+              alt={selectedGameName || "Game cover"}
+              className={classes.headerCover}
+              radius="md"
+              fit="cover"
             />
-          ) : (
-            <Select
-              leftSection={<Gamepad2 size={20} />}
-              maxDropdownHeight={300}
-              className={classes.gameSelect}
-              data={userGames.map((game: any) => ({
-                value: game.gameId,
-                label: game.title,
-              }))}
-              scrollAreaProps={{
-                type: "auto",
-                scrollbarSize: 16,
-                scrollbars: "y",
-                color: "black",
-                classNames: { scrollbar: classes.scrollBar },
-              }}
-              size="md"
-              label="Game"
-              description="Choose a game from your library"
-              placeholder="(e.g. God of War)"
-              value={selectedGameId}
-              onChange={(value, option) => {
-                setSelectedGameId(value || "");
-                setSelectedGameName(option?.label || "");
 
-                const selectedGame = userGames.find(
-                  (game) => game.gameId === value,
-                );
+            <Stack gap={5} style={{ flex: 1, minWidth: 0 }}>
+              <Modal.Title className={classes.headerGameTitle}>
+                {selectedGameName || "Play Session"}
+              </Modal.Title>
 
-                setGameCover(selectedGame?.coverImage || "");
-              }}
-              searchable
-              required
-            />
-          )}
+              <Group gap={5}>
+                {releaseYear && (
+                  <Text size="sm" c="dimmed">
+                    {releaseYear}
+                  </Text>
+                )}
+              </Group>
 
-          <Select
-            className={classes.entrySelect}
-            leftSection={<LibraryBig size={20} />}
-            size="md"
-            required
-            label="Entry Type"
-            description="Choose the kind of experience you're documenting"
-            placeholder="Select an entry type"
-            data={[
-              "First Impressions",
-              "Progress Milestone",
-              "Reflection",
-              "Story Reaction",
-              "Build & Strategy",
-              "Game Completion",
-              "Review",
-            ]}
-            value={entryType}
-            onChange={(value) => setEntryType(value || "")}
-            searchable
-          />
-        </div>
-
-        <TextInput
-          size="md"
-          label="Title"
-          description="Give this entry a short memorable title"
-          placeholder="(e.g. Defeated Malenia After 20 Attempts)"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          leftSection={<Captions size={18} />}
-          required
-        />
-
-        <Textarea
-          className={classes.textInput}
-          size="md"
-          minRows={3}
-          autosize
-          required
-          label="Journal Entry"
-          description="Write about what happened, how you felt, or what stood out during your session"
-          placeholder="Today I finally defeated the final boss after upgrading my build and learning the attack patterns..."
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          style={{ marginTop: "1rem" }}
-        />
-
-        <Stack gap="sm">
-          <Stack gap={1}>
-            <Text fw={600}>Tags</Text>
-            <Text size="sm" c="dimmed">
-              Choose the topics covered in this entry.
-            </Text>
-          </Stack>
-
-          <div className={classes.tagStack}>
-            {TAG_CATEGORIES.map((category) => (
-              <Stack key={category.title} gap="sm">
-                <Text fw={500} c={category.color}>
-                  {category.title}
-                </Text>
-
-                <Group gap="xs" mb="md">
-                  {category.tags.map((tag) => (
-                    <Chip
-                      color={category.color}
-                      key={tag}
-                      checked={tags.includes(tag)}
-                      onChange={() => toggleTag(tag)}
-                    >
-                      {tag}
-                    </Chip>
-                  ))}
-                </Group>
-              </Stack>
-            ))}
-          </div>
-
-          {/* Custom Tags */}
-          <Stack gap="sm">
-            <Stack gap={1}>
-              <Text fw={500} c="gray">
-                Custom Tag
-              </Text>
-
-              <Text size="xs" c="dimmed">
-                Add a tag that isn't included in the predefined categories.
+              <Text size="sm" c="dimmed">
+                Write a Journal Entry
               </Text>
             </Stack>
+          </Group>
+        </Modal.Header>
 
-            <Group align="flex-end" gap="xs">
-              <TextInput
-                flex={1}
-                size="sm"
-                placeholder="Create your own tag..."
-                value={customTag}
-                onChange={(event) => setCustomTag(event.currentTarget.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    addCustomTag();
-                  }
-                }}
-              />
+        <Modal.Body mt="md">
+          {/* ✅ LOADING OVERLAY */}
+          <LoadingOverlay
+            visible={loading}
+            overlayProps={{ radius: "sm", blur: 2 }}
+            loaderProps={{ size: "lg", color: "white", type: "oval" }}
+          />
+
+          <Stack gap="md">
+            <TextInput
+              size="md"
+              label="Title"
+              description="Give this entry a short memorable title"
+              placeholder="(e.g. Defeated Malenia After 20 Attempts)"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              leftSection={<Captions size={18} />}
+              required
+            />
+
+            <Select
+              className={classes.entrySelect}
+              leftSection={<LibraryBig size={20} />}
+              size="md"
+              required
+              label="Entry Type"
+              description="Choose the kind of experience you're documenting"
+              placeholder="Select an entry type"
+              data={[
+                "First Impressions",
+                "Progress Milestone",
+                "Reflection",
+                "Story Reaction",
+                "Build & Strategy",
+                "Game Completion",
+                "Review",
+              ]}
+              value={entryType}
+              onChange={(value) => setEntryType(value || "")}
+              searchable
+            />
+
+            <Textarea
+              className={classes.textInput}
+              size="md"
+              minRows={3}
+              autosize
+              required
+              label="Content"
+              description="Write about what happened, how you felt, or what stood out during your session"
+              placeholder="Today I finally defeated the final boss after upgrading my build and learning the attack patterns..."
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              style={{ marginTop: "1rem" }}
+            />
+
+            <Stack gap="sm">
+              <Stack gap={1}>
+                <Text fw={600}>Tags</Text>
+                <Text size="sm" c="dimmed">
+                  Choose the topics covered in this entry.
+                </Text>
+              </Stack>
+
+              <div className={classes.tagStack}>
+                {TAG_CATEGORIES.map((category) => (
+                  <Stack key={category.title} gap="sm">
+                    <Text fw={500} c={category.color}>
+                      {category.title}
+                    </Text>
+
+                    <Group gap="xs" mb="md">
+                      {category.tags.map((tag) => (
+                        <Chip
+                          color={category.color}
+                          key={tag}
+                          checked={tags.includes(tag)}
+                          onChange={() => toggleTag(tag)}
+                        >
+                          {tag}
+                        </Chip>
+                      ))}
+                    </Group>
+                  </Stack>
+                ))}
+              </div>
+
+              {/* Custom Tags */}
+              <Stack gap="sm">
+                <Stack gap={1}>
+                  <Text fw={500} c="white">
+                    Custom Tag
+                  </Text>
+
+                  <Text size="xs" c="dimmed">
+                    Add a tag that isn't included in the predefined categories.
+                  </Text>
+                </Stack>
+
+                <Group align="flex-end" gap="xs">
+                  <TextInput
+                    flex={1}
+                    size="sm"
+                    placeholder="Create your own tag..."
+                    value={customTag}
+                    onChange={(event) =>
+                      setCustomTag(event.currentTarget.value)
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        addCustomTag();
+                      }
+                    }}
+                  />
+
+                  <Button
+                    size="sm"
+                    variant="filled"
+                    onClick={addCustomTag}
+                    disabled={!customTag.trim()}
+                  >
+                    Add Tag
+                  </Button>
+                </Group>
+              </Stack>
+
+              <Text fw={500}>Selected Tags:</Text>
+
+              <Group gap="xs">
+                {tags.length === 0 ? (
+                  <Text c="dimmed">No tags selected</Text>
+                ) : (
+                  tags.map((tag) => (
+                    <Pill
+                      key={tag}
+                      color="blue"
+                      variant="light"
+                      size="lg"
+                      fw={500}
+                      withRemoveButton
+                      onRemove={() =>
+                        setTags((current) => current.filter((t) => t !== tag))
+                      }
+                    >
+                      {tag}
+                    </Pill>
+                  ))
+                )}
+              </Group>
+            </Stack>
+
+            <Divider c="#4c4c4c" />
+
+            <div className={classes.buttonGroup}>
+              <Button
+                className={classes.cancelButton}
+                color="#cf1b1b"
+                size="md"
+                variant="filled"
+                fullWidth
+                onClick={onClose}
+              >
+                Cancel
+              </Button>
 
               <Button
-                size="sm"
+                className={classes.logButton}
                 variant="filled"
-                onClick={addCustomTag}
-                disabled={!customTag.trim()}
+                fullWidth
+                color="#009c10"
+                leftSection={<NotebookPen size={20} />}
+                size="md"
+                disabled={!selectedGameId || !content || !title}
+                onClick={() => {
+                  handleSubmit();
+                }}
               >
-                Add Tag
+                {entry ? "Update" : "Create"}
               </Button>
-            </Group>
+            </div>
           </Stack>
-
-          <Text fw={500}>Selected Tags:</Text>
-
-          <Group gap="xs">
-            {tags.length === 0 ? (
-              <Text c="dimmed">No tags selected</Text>
-            ) : (
-              tags.map((tag) => (
-                <Pill
-                  key={tag}
-                  color="blue"
-                  variant="light"
-                  size="lg"
-                  fw={500}
-                  withRemoveButton
-                  onRemove={() =>
-                    setTags((current) => current.filter((t) => t !== tag))
-                  }
-                >
-                  {tag}
-                </Pill>
-              ))
-            )}
-          </Group>
-        </Stack>
-
-        <Divider c="#4c4c4c" />
-
-        <div className={classes.buttonGroup}>
-          <Button
-            className={classes.cancelButton}
-            color="#cf1b1b"
-            size="md"
-            variant="filled"
-            fullWidth
-            onClick={onClose}
-          >
-            Cancel
-          </Button>
-
-          <Button
-            className={classes.logButton}
-            variant="filled"
-            fullWidth
-            color="#009c10"
-            leftSection={<NotebookPen size={20} />}
-            size="md"
-            disabled={!selectedGameId || !content || !title}
-            onClick={() => {
-              handleSubmit();
-            }}
-          >
-            {entry ? "Update" : "Create"}
-          </Button>
-        </div>
-      </Stack>
-    </Modal>
+        </Modal.Body>
+      </Modal.Content>
+    </Modal.Root>
   );
 }

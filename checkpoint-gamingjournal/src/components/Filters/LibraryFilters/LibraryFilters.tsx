@@ -11,13 +11,14 @@ import {
   Switch,
   Chip,
   Fieldset,
-  SimpleGrid,
+  Text,
+  Box,
+  Divider,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { Funnel, RefreshCcw } from "lucide-react";
 
 import classes from "./LibraryFilters.module.css";
-import { useState } from "react";
 
 type LibraryFiltersVariant = "default" | "small";
 
@@ -37,7 +38,9 @@ interface LibraryFilterProps {
   wishlistOnly: boolean;
   platform: string;
   platforms: string[];
+  sortOption: string;
 
+  onSortChange: (value: string | null) => void;
   onStatusChange: (value: string) => void;
   onRatedChange: (value: boolean) => void;
   onPlatinumChange: (value: boolean) => void;
@@ -60,8 +63,10 @@ export default function LibraryFilters({
   wishlistOnly,
   platform,
   platforms,
+  sortOption,
 
   onStatusChange,
+  onSortChange,
   onRatedChange,
   onPlatinumChange,
   onWishlistChange,
@@ -69,7 +74,7 @@ export default function LibraryFilters({
 }: LibraryFilterProps) {
   // States for managing the drawer visibility
   const [opened, { toggle, close }] = useDisclosure(false);
-  const [selectedPlatform, setSelectedPlatform] = useState("all");
+  const isMobile = useMediaQuery("(max-width: 646px)");
 
   // Get the active filters
   const activeFilters = [
@@ -108,6 +113,7 @@ export default function LibraryFilters({
         {variant === "small" && (
           <Tooltip label="Apply Filters" position="top">
             <ActionIcon
+              className={className}
               variant={buttonVariant}
               size={size}
               radius={radius}
@@ -125,30 +131,22 @@ export default function LibraryFilters({
           onClose={close}
           centered
           size="md"
-          title="Sort and Filter"
+          title={
+            <Stack gap={2}>
+              <Group gap="xs">
+                <Text fw={600} size={isMobile ? "lg" : "xl"}>
+                  Sort & Filter Library
+                </Text>
+              </Group>
+
+              <Text size="xs" c="dimmed">
+                Customize how your game library is organized.
+              </Text>
+            </Stack>
+          }
           className={classes.drawer}
-          styles={{
-            header: {
-              borderBottom: "1px solid gray",
-              marginBottom: "10px",
-            },
-            body: {
-              display: "flex",
-              flexDirection: "column",
-              height: "90%",
-            },
-            title: {
-              fontSize: "24px",
-              color: "white",
-              fontFamily: "Noto Sans",
-              fontWeight: 300,
-            },
-            close: {
-              color: "white",
-            },
-          }}
         >
-          <Stack gap="lg">
+          <Stack gap="lg" mt="md">
             <Select
               styles={{
                 option: {
@@ -159,7 +157,7 @@ export default function LibraryFilters({
                 label: {
                   fontFamily: "Noto Sans",
                   color: "white",
-                  fontSize: "20px",
+                  fontSize: "16px",
                   fontWeight: 300,
                 },
               }}
@@ -186,6 +184,49 @@ export default function LibraryFilters({
               className={classes.filterDropdown}
               mb="sm"
             />
+
+            <Box>
+              <Select
+                size="md"
+                label="Sort By"
+                placeholder="Choose a sorting option"
+                styles={{
+                  option: {
+                    fontFamily: "Noto Sans",
+                    fontSize: "16px",
+                    fontWeight: 330,
+                  },
+                  label: {
+                    fontFamily: "Noto Sans",
+                    color: "white",
+                    fontSize: "16px",
+                    fontWeight: 300,
+                  },
+                }}
+                checkIconPosition="left"
+                value={sortOption}
+                onChange={onSortChange}
+                data={[
+                  { value: "alphabetical", label: "Alphabetical (A-Z)" },
+                  {
+                    value: "alphabetical_reverse",
+                    label: "Alphabetical (Z-A)",
+                  },
+                  {
+                    value: "release_date_newest",
+                    label: "Release Date (Newest)",
+                  },
+                  {
+                    value: "release_date_oldest",
+                    label: "Release Date (Oldest)",
+                  },
+                  { value: "rating_high", label: "Your Rating (High-Low)" },
+                  { value: "rating_low", label: "Your Rating (Low-High)" },
+                  { value: "hours_high", label: "Hours Played (High-Low)" },
+                  { value: "hours_low", label: "Hours Played (Low-High)" },
+                ]}
+              />
+            </Box>
 
             <Fieldset
               legend="Sort by Platform:"
