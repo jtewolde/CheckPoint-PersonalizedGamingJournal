@@ -52,7 +52,7 @@
 }
 
 .titleText {
-  font-size: clamp(2.25rem, 4vw, 3.3rem);
+  font-size: clamp(2.25rem, 4vw, 2rem);
   font-weight: 750;
   color: #f5f3ff;
   text-align: left;
