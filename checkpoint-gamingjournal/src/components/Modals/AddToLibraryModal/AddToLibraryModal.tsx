@@ -257,9 +257,9 @@ export default function AddToLibraryModal({
                   •
                 </Text>
 
-                <Text size="sm" c="dimmed">
+                {/* <Text size="sm" c="dimmed">
                   {game?.genres[0]}
-                </Text>
+                </Text> */}
 
                 <Text size="sm" c="dimmed">
                   {game.involved_companies?.length
