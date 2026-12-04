@@ -1,92 +1,109 @@
-import { Mail } from "lucide-react";
+import { Mail, Gamepad2 } from "lucide-react";
+
 import { IconBrandLinkedin, IconBrandGithub } from "@tabler/icons-react";
-import { ActionIcon, Group, Text } from "@mantine/core";
+
 import Link from "next/link";
+import { ActionIcon, Text } from "@mantine/core";
+
 import classes from "./Footer.module.css";
+
+const footerLinks = [
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/about/FAQ" },
+  { label: "Terms", href: "/about/terms" },
+  { label: "Privacy", href: "/about/privacy" },
+  { label: "Contact", href: "/about/contact" },
+];
 
 export function Footer() {
   return (
-    <div className={classes.footer}>
+    <footer className={classes.footer}>
       <div className={classes.inner}>
-        {/* Left side: IGDB + copyright */}
-        <div className={classes.left}>
-          <Group gap="xs" className={classes.footerText}>
-            <Text size="sm" color="dimmed" className={classes.igdbText}>
-              Data provided by{" "}
-              <Link
-                href="https://www.igdb.com"
-                target="_blank"
-                className={classes.igdbLink}
-              >
-                IGDB
-              </Link>
-              .
-              <br /> © {new Date().getFullYear()} Checkpoint. All rights
-              reserved.
-            </Text>
-          </Group>
-        </div>
+        {/* Top section */}
+        <div className={classes.top}>
+          <Link href="/" className={classes.brand}>
+            <div className={classes.logo}>
+              <Gamepad2 size={22} strokeWidth={2} />
+            </div>
 
-        {/* Center: FAQ */}
-        <div className={classes.center}>
-          <Link href="/about" className={classes.FAQLink}>
-            About
+            <Text className={classes.brandName}>CheckPoint</Text>
           </Link>
-          <Link href="/about/terms" className={classes.FAQLink}>
-            Terms
-          </Link>
-          <Link href="/about/privacy" className={classes.FAQLink}>
-            Privacy
-          </Link>
-          <Link href="/about/contact" className={classes.FAQLink}>
-            Contact
-          </Link>
-          <Link href="/about/FAQ" className={classes.FAQLink}>
-            FAQ
-          </Link>
-        </div>
 
-        {/* Right side: Socials */}
-        <div className={classes.right}>
-          <Group gap="xs" className={classes.links} wrap="nowrap">
+          {/* Social links */}
+          <div className={classes.socials}>
             <ActionIcon
               component="a"
               href="mailto:jotewolde20@gmail.com"
-              target="_blank"
-              size="xl"
-              color="gray"
+              size="lg"
               variant="subtle"
+              className={classes.socialIcon}
               aria-label="Email"
             >
-              <Mail size={40} color="red" />
+              <Mail size={19} />
             </ActionIcon>
 
             <ActionIcon
               component="a"
               href="https://www.linkedin.com/in/joseph-tewolde-88295a244/"
               target="_blank"
-              size="xl"
-              color="white"
+              rel="noopener noreferrer"
+              size="lg"
               variant="subtle"
+              className={classes.socialIcon}
               aria-label="LinkedIn"
             >
-              <IconBrandLinkedin size={40} stroke={1.7} color="#0072B1" />
+              <IconBrandLinkedin size={19} stroke={1.8} />
             </ActionIcon>
 
             <ActionIcon
               component="a"
               href="https://github.com/jtewolde/CheckPoint-PersonalizedGamingJournal"
               target="_blank"
-              size="xl"
-              color="white"
+              rel="noopener noreferrer"
+              size="lg"
               variant="subtle"
-              aria-label="LinkedIn"
+              className={classes.socialIcon}
+              aria-label="GitHub"
             >
-              <IconBrandGithub size={40} stroke={1.7} color="white" />
+              <IconBrandGithub size={19} stroke={1.8} />
             </ActionIcon>
-          </Group>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className={classes.divider} />
+
+        {/* Bottom section */}
+        <div className={classes.bottom}>
+          <Text className={classes.copyright}>
+            © {new Date().getFullYear()} CheckPoint. All rights reserved.
+          </Text>
+
+          <nav className={classes.navigation} aria-label="Footer navigation">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={classes.navLink}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <Text className={classes.attribution}>
+            Data provided by{" "}
+            <Link
+              href="https://www.igdb.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={classes.igdbLink}
+            >
+              IGDB
+            </Link>
+          </Text>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
