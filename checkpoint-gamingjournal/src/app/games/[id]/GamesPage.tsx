@@ -7,7 +7,6 @@ import { useAuth } from "@/context/Authcontext";
 import { notFound } from "next/navigation";
 
 import GameHero from "@/components/GamePageComponents/GameHero/GameHero";
-import GameCard from "@/components/Cards/GameCard/GameCard";
 import GameTabs from "@/components/GamePageComponents/GameTabs/GameTabs";
 import GameOverview from "@/components/GamePageComponents/GameOverview/GameOverview";
 import GameMedia from "@/components/GamePageComponents/GameMedia/GameMedia";
@@ -21,14 +20,8 @@ import EditGameInfoModal from "@/components/Modals/EditGameInfoModal/EditGameInf
 import AddToLibraryModal from "@/components/Modals/AddToLibraryModal/AddToLibraryModal";
 
 import { toast } from "react-toastify";
-import { Text, SimpleGrid, ThemeIcon } from "@mantine/core";
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
 
 import classes from "./game.module.css";
-
-import { Gamepad } from "lucide-react";
 
 import PlaceHolderImage from "../../../../public/no-cover-image.png";
 
@@ -110,7 +103,9 @@ export default function GameDetails() {
         const res = await fetch(`/api/igdb/game?id=${id}`); // Fetch game details from your API
         console.log("API Response", res);
         if (!res.ok) {
-          throw new Error("Failed to fetch game details");
+          throw new Error("Failed to fetch game details", {
+            cause: res.statusText,
+          });
         }
         const data = await res.json();
         setGame(data); // Store the game details in state
