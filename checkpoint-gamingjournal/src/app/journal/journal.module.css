@@ -12,7 +12,7 @@
 .pageWrapper {
   position: relative;
   min-height: 100vh; /* Ensure the page takes up the full height */
-  padding: 2rem;
+  padding: 1.25rem;
   gap: 1rem;
   display: flex;
   flex-direction: column;
