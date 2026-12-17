@@ -1,48 +1,217 @@
-
-.main{
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1rem;
+.layout {
+  min-height: calc(100vh - 100px);
+  color: #f5f5f5;
 }
 
-.title{
-    font-family: 'Poppins';
-    font-weight: 600;
-    border-bottom: 2px solid white;
+/* Sidebar */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  padding: 24px 16px;
+  background: #191a1f;
+  border-right: 1px solid #34343b;
+  border-radius: 0;
 }
 
-.subtitle{
+.sidebarHeader {
+  padding: 4px 12px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #34343b;
+}
+
+.navLink {
+  min-height: 46px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #a8a8b3;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover {
+  background: #282932;
+  color: #ffffff;
+}
+
+.navLink[data-active] {
+  background: rgba(139, 92, 246, 0.14);
+  color: #b69cff;
+}
+
+.navLink[data-active]:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.navLink :global(.mantine-NavLink-label) {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Main Content */
+
+.main {
+  width: 100%;
+  padding: 16px 16px;
+  color: #f5f5f5;
+}
+
+/* Page Header */
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  color: #f5f5f5;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+  max-width: 650px;
+}
+
+.divider {
+  border-color: #38383f;
+}
+
+/* Main Content */
+
+.content {
+  padding-top: 8px;
+}
+
+.intro {
+  max-width: 850px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: #c4c4cc;
+}
+
+/* Section Headings */
+
+.sectionTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.text {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #b5b5bf;
+}
+
+/* Mission and Developer Cards */
+
+.missionCard,
+.developerCard {
+  background: #27272e;
+  border: 1px solid #38383f;
+  transition: border-color 150ms ease;
+}
+
+.missionCard:hover,
+.developerCard:hover {
+  border-color: #6650a4;
+}
+
+/* Feature Cards */
+
+.featureCard {
+  height: 100%;
+  background: #27272e;
+  border: 1px solid #38383f;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-3px);
+  border-color: #8064c5;
+  background: #2c2b35;
+}
+
+.featureTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.featureDescription {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+}
+
+@media (max-width: 48em) {
+  .title {
     font-size: 1.6rem;
-    font-weight: 600;
-    font-family: 'Poppins';
-    color: #fdfdfd;
+  }
+
+  .content {
+    gap: 24px;
+  }
+
+  .missionCard,
+  .developerCard {
+    padding: 16px;
+  }
 }
 
-.text{
-    color: rgb(209, 209, 209);
-    font-size: 1.4rem;
-    font-family: 'Poppins';
-    text-align: left;
-    max-width: 800px;
-    margin-bottom: 2rem;
+@media (prefers-reduced-motion: reduce) {
+  .featureCard,
+  .missionCard,
+  .developerCard {
+    transition: none;
+  }
+
+  .featureCard:hover {
+    transform: none;
+  }
 }
 
-.list{
-    color: rgb(209, 209, 209);
-    font-size: 1rem;
-    font-family: 'Poppins';
-    text-align: left;
-    margin-bottom: 2rem;
+/* Mobile Header */
+
+.mobileHeader {
+  min-height: 60px;
+  padding: 0 18px;
+  justify-content: space-between;
+  background: #191a1f;
+  border-bottom: 1px solid #34343b;
 }
 
-.navLinks:hover{
-    background-color: rgb(0, 0, 0, 0.5);
-    border-bottom: 4px solid white;
-}
+@media (max-width: 48em) {
+  .layout {
+    min-height: calc(100vh - 100px);
+  }
 
-.mobileSidebarBorder{
-    border-bottom: 2px solid white;
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid #34343b;
+  }
+
+  .main {
+    padding: 6px 8px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
 }
