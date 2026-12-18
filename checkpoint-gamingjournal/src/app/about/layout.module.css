@@ -1,0 +1,139 @@
+/* Main Layout */
+
+.layout {
+  min-height: calc(100vh - 100px);
+  width: 100%;
+}
+
+/* Desktop Sidebar */
+
+.sidebar {
+  flex: 0 0 260px;
+  width: 260px;
+  min-width: 260px;
+  padding: 18px 12px;
+  background: linear-gradient(to bottom, #29292f, #242428);
+  border-right: 1px solid #38383f;
+  overflow: hidden;
+  transition:
+    width 250ms ease,
+    min-width 250ms ease,
+    flex-basis 250ms ease,
+    padding 250ms ease,
+    opacity 200ms ease;
+}
+
+/* Completely collapsed sidebar */
+
+.sidebarCollapsed {
+  flex-basis: 0;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Sidebar Header */
+
+.sidebarHeader {
+  min-height: 36px;
+  padding: 0 8px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #38383f;
+}
+
+/* Navigation */
+
+.navLink {
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: #c4c4cc;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover {
+  background: #35333c;
+  color: #ffffff;
+}
+
+.navLink[data-active] {
+  background: rgba(128, 100, 197, 0.18);
+  color: #c4aaff;
+}
+
+.navLink[data-active]::before {
+  background: #8064c5;
+}
+
+/* Main Content */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  transition: width 250ms ease;
+}
+
+.content {
+  width: 100%;
+  padding: 28px 32px;
+}
+
+/* Expand Button */
+
+.expandButton {
+  margin-bottom: 12px;
+  color: #a1a1aa;
+  transition: color 150ms ease;
+}
+
+.expandButton:hover {
+  color: #ffffff;
+  background-color: #38383f;
+}
+
+/* Mobile Header */
+
+.mobileHeader {
+  width: 100%;
+  padding: 14px 18px;
+  justify-content: space-between;
+  border-bottom: 1px solid #38383f;
+}
+
+/* Mobile Sidebar */
+
+.mobileSidebar {
+  width: 100%;
+  padding: 14px;
+  background: #29292f;
+  border-bottom: 1px solid #38383f;
+}
+
+/* Responsive */
+
+@media (max-width: 48em) {
+  .layout {
+    min-height: calc(100vh - 100px);
+  }
+
+  .main {
+    width: 100%;
+  }
+
+  .content {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .main,
+  .navLink {
+    transition: none;
+  }
+}

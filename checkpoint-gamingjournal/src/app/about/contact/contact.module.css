@@ -1,125 +1,191 @@
-/* Base layout */
-.wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    height: 100%;
-    gap: 1rem;
-    padding: 1rem;
-}
+/* Main Layout */
 
-/* Card container */
-.container {
+.main {
   width: 100%;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  z-index: 1;
-  gap: 1.5rem;
+  color: #f5f5f5;
 }
 
-.title{
-    font-family: 'Poppins';
-    font-weight: 600;
-    border-bottom: 2px solid white;
+/* Page Header */
+
+.header {
+  margin-bottom: 24px;
 }
 
-.text{
-    color: rgb(209, 209, 209);
-    font-size: 1.4rem;
-    font-family: 'Poppins';
-    text-align: left;
-    max-width: 800px;
+.title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  color: #f5f5f5;
 }
 
-/* Title and description */
-.contactTitle {
-  font-size: 2.2rem;
+.description {
+  max-width: 750px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+}
+
+.divider {
+  border-color: #38383f;
+}
+
+/* Main Content */
+
+.content {
+  width: 100%;
+  max-width: 700px;
+  padding-top: 28px;
+}
+
+/* Contact Card */
+
+.contactCard {
+  width: 100%;
+  background: #27272e;
+  border: 1px solid #38383f;
+  transition: border-color 150ms ease;
+}
+
+.contactCard:hover {
+  border-color: #51436e;
+}
+
+.cardTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1rem;
   font-weight: 600;
-  text-align: center;
-  color: #ffffff;
+  color: #f5f5f5;
 }
 
-.contactText {
-  font-size: 1rem;
-  color: #e4e4e4;
-  text-align: center;
-  margin-top: -1rem;
+.cardDescription {
+  font-size: 0.8rem;
+  color: #a1a1aa;
 }
 
-/* Form layout */
-.contactInfo {
-  width: 100%;
-}
+/* Form */
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 20px;
+}
+
+.input {
+  font-family: "Poppins", sans-serif;
+}
+
+.input :global(.mantine-InputWrapper-label) {
+  margin-bottom: 3px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.input :global(.mantine-InputWrapper-description) {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #92929a;
+}
+
+.input :global(.mantine-Input-input) {
+  border: 1px solid #414149;
+  color: #f5f5f5;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease;
+}
+
+.input :global(.mantine-Input-input::placeholder) {
+  color: #777780;
+}
+
+.input :global(.mantine-Input-input:focus),
+.input :global(.mantine-Input-input:focus-within) {
+  border-color: #8064c5;
+}
+
+.input :global(.mantine-Input-section) {
+  color: #a78bfa;
+}
+
+.input :global(.mantine-Textarea-input) {
+  min-height: 130px;
+}
+
+/* Select Dropdown */
+
+.selectOption {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+}
+
+.selectOption[data-combobox-selected] {
+  background: rgba(139, 92, 246, 0.2);
+  color: #d6c5ff;
 }
 
 .selectOption:hover {
-  background-color: #464545;
+  background: #38343f;
+  color: #ffffff;
 }
 
-.name,
-.email,
-.message
-.subject {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1rem;
-}
+/* Submit Button */
 
-.name label,
-.email label,
-.message label,
-.subject label {
-  font-family: 'Poppins';
-  font-size: 1rem;
-  color: #e4e4e4;
-}
-
-.name input,
-.email input,
-.subject input{
-  background-color: #212121;
-  border: 1px solid #e4e4e4;
-  color: white;
-}
-
-.message textarea{
-  background-color: #212121;
-  border: 1px solid #e4e4e4;
-  color: white;
-}
-
-/* Button styling */
 .sendButton {
-  align-self: center;
+  min-width: 155px;
+  background: #7252b5;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.75rem 2rem;
-  transition: all 0.2s ease-in-out;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
 }
 
 .sendButton:hover {
-  transform: scale(1.03);
+  background: #8064c5;
+  transform: translateY(-2px);
 }
 
-/* Responsive adjustments */
-@media (max-width: 480px) {
-  .container {
-    padding: 2rem;
+.sendButton:disabled {
+  background: #494252;
+  color: #a1a1aa;
+}
+
+/* Responsive */
+
+@media (max-width: 48em) {
+  .title {
+    font-size: 1.6rem;
   }
 
-  .contactTitle {
-    font-size: 1.8rem;
+  .content {
+    max-width: 100%;
+    padding-top: 20px;
   }
 
-  .contactText {
-    font-size: 0.95rem;
+  .contactCard {
+    padding: 18px;
+  }
+
+  .form {
+    gap: 18px;
   }
 
   .sendButton {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactCard,
+  .sendButton,
+  .input :global(.mantine-Input-input) {
+    transition: none;
+  }
+
+  .sendButton:hover {
+    transform: none;
   }
 }
