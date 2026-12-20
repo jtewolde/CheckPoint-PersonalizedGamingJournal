@@ -18,7 +18,7 @@ import {
 
 import { Mail, SendHorizonal, MessageCircle } from "lucide-react";
 
-import toast from "react-hot-toast";
+import { toast } from "react-toastify";
 
 import classes from "./contact.module.css";
 
@@ -29,7 +29,6 @@ const subjectOptions = [
 ];
 
 export default function Contact() {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState<string | null>(null);
   const [message, setMessage] = useState("");
@@ -55,7 +54,6 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
-          name: name.trim(),
           email: email.trim(),
           subject: subjectOptions.find((option) => option.value === subject)
             ?.label,
@@ -72,7 +70,6 @@ export default function Contact() {
       toast.success("Your message has been sent successfully!");
 
       // Reset form after successful submission
-      setName("");
       setEmail("");
       setSubject(null);
       setMessage("");
@@ -127,25 +124,13 @@ export default function Contact() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className={classes.form}>
-              <TextInput
-                label="Name"
-                placeholder="Enter your name"
-                description="Optional"
-                value={name}
-                onChange={(e) => setName(e.currentTarget.value)}
-                autoComplete="name"
-                maxLength={100}
-                radius="md"
-                size="md"
-                className={classes.input}
-              />
-
               <Select
-                label="Subject"
+                label="What feedback, question, or issue would you like to discuss?"
                 placeholder="Select a subject"
                 data={subjectOptions}
                 value={subject}
                 onChange={setSubject}
+                type="text"
                 required
                 allowDeselect={false}
                 radius="md"
@@ -160,7 +145,7 @@ export default function Contact() {
                 label="Email Address"
                 placeholder="Enter your email address"
                 type="email"
-                leftSection={<Mail size={17} />}
+                leftSection={<Mail size={17} color="white" />}
                 value={email}
                 onChange={(e) => setEmail(e.currentTarget.value)}
                 autoComplete="email"
@@ -192,8 +177,9 @@ export default function Contact() {
                   type="submit"
                   size="md"
                   radius="md"
+                  fullWidth
                   className={classes.sendButton}
-                  rightSection={<SendHorizonal size={17} />}
+                  leftSection={<SendHorizonal size={17} />}
                   loading={loading}
                   disabled={
                     !email.trim() || !message.trim() || !subject || loading
