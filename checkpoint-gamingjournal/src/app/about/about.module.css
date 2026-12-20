@@ -2,6 +2,7 @@
 .main {
   width: 100%;
   color: #f5f5f5;
+  margin: 0 auto;
 }
 
 /* Page Header */
@@ -15,6 +16,7 @@
   font-weight: 650;
   letter-spacing: -0.5px;
   color: #f5f5f5;
+  text-align: center;
 }
 
 .subtitle {
@@ -22,6 +24,8 @@
   line-height: 1.6;
   color: #a1a1aa;
   max-width: 650px;
+  text-align: center;
+  margin: 0 auto;
 }
 
 .divider {
@@ -39,6 +43,7 @@
   font-size: 0.95rem;
   line-height: 1.85;
   color: #c4c4cc;
+  text-align: center;
 }
 
 /* Section Headings */
@@ -48,12 +53,14 @@
   font-size: 1.2rem;
   font-weight: 600;
   color: #f5f5f5;
+  text-align: center;
 }
 
 .text {
   font-size: 0.9rem;
   line-height: 1.8;
   color: #b5b5bf;
+  text-align: center;
 }
 
 /* Mission and Developer Cards */
