@@ -10,6 +10,7 @@ import classes from "./Footer.module.css";
 const footerLinks = [
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/about/FAQ" },
+  { label: "Roadmap", href: "/about/roadmap" },
   { label: "Terms", href: "/about/terms" },
   { label: "Privacy", href: "/about/privacy" },
   { label: "Contact", href: "/about/contact" },
