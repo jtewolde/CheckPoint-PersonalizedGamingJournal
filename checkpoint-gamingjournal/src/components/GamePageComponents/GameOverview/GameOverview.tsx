@@ -67,19 +67,22 @@ function InfoList({ items }: { items?: any[] }) {
 }
 
 const websiteCategories: Record<string, string> = {
-  official: "Official Website",
-  wikia: "Wikia",
+  officialwebsite: "Official Website",
+  communitywiki: "Community Wiki",
   wikipedia: "Wikipedia",
   facebook: "Facebook",
   twitter: "Twitter",
   twitch: "Twitch",
   instagram: "Instagram",
   youtube: "YouTube",
-  reddit: "Reddit",
+  subreddit: "Reddit",
   discord: "Discord",
   steam: "Steam",
   gog: "GOG",
-  epicgames: "Epic Games",
+  epic: "Epic",
+  playstationStore: "PlayStation Store",
+  playstation: "PlayStation",
+  xbox: "Xbox",
 };
 
 export default function GameOverview({ game }: GameOverviewProps) {
@@ -201,7 +204,7 @@ export default function GameOverview({ game }: GameOverviewProps) {
                   ?.toLowerCase()
                   .replace(/[\s_-]/g, "");
 
-                const label = websiteCategories[type] || "External Website";
+                const label = websiteCategories[type];
 
                 return (
                   <Anchor
