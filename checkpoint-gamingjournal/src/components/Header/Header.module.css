@@ -116,13 +116,14 @@
 
 .navItem {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 
 .link {
   display: flex;
+  flex-direction: row;
   align-items: center;
   text-decoration: none;
 
@@ -131,7 +132,7 @@
 
   color: #b8b0aa;
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
   font-family: "Barlow";
 
   transition:
@@ -149,6 +150,7 @@
   justify-self: center;
   display: flex;
   align-items: center;
+  margin-right: 1rem;
 }
 
 .guestLinks {

@@ -56,8 +56,7 @@ export default function AvatarMenu() {
       <Menu.Dropdown
         styles={{
           dropdown: {
-            border: "1px solid rgb(36, 17, 66)",
-            fontFamily: "Poppins",
+            fontFamily: "Inter",
             fontWeight: 400,
           },
         }}

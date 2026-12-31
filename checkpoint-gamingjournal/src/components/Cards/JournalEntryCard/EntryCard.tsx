@@ -19,7 +19,14 @@ import { entryTypeColors } from "@/hooks/getEntryTypeColors";
 import { JournalEntry } from "@/app/types/JournalEntry";
 import JournalEntryModal from "../../Modals/JournalEntryModal/EntryModal";
 
-import { EllipsisVertical, Trash, Pencil, Eye, Calendar } from "lucide-react";
+import {
+  EllipsisVertical,
+  Trash,
+  Pencil,
+  Eye,
+  Calendar,
+  Gamepad,
+} from "lucide-react";
 
 import PlaceHolderImage from "../../../../public/no-cover-image.png";
 import { toast } from "react-toastify";
@@ -130,6 +137,13 @@ export default function JournalEntryCard({
     }
   };
 
+  // Navigate to the game's page
+  const handleViewGame = (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    router.push(`/games/${entry.gameId}`);
+  };
+
   return (
     <div
       className={`${classes.entryCard} ${variant === "dashboard" ? classes.dashboard : variant === "compact" ? classes.compact : classes.journal}`}
@@ -172,6 +186,13 @@ export default function JournalEntryCard({
                 }}
               >
                 View Entry
+              </Menu.Item>
+
+              <Menu.Item
+                leftSection={<Gamepad size={20} />}
+                onClick={handleViewGame}
+              >
+                View Game
               </Menu.Item>
 
               <Menu.Divider />

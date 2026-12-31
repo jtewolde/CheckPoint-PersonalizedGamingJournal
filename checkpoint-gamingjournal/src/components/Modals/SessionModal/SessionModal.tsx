@@ -371,20 +371,26 @@ export default function SessionModal({
 
               {/* Custom Duration Input */}
               {isCustomDuration && (
-                <NumberInput
-                  label="Custom Duration"
-                  placeholder="Enter minutes"
-                  description="Enter the total number of minutes played."
-                  value={duration || ""}
-                  onChange={(value) => setDuration(Number(value) || 0)}
-                  min={0}
-                  max={9999}
-                  suffix=" min"
-                  size="md"
-                  hideControls
-                  allowDecimal={false}
-                  allowNegative={false}
-                />
+                <Stack gap="sm">
+                  <NumberInput
+                    label="Custom Duration"
+                    placeholder="Enter minutes"
+                    description="Enter the total number of minutes played."
+                    value={duration || ""}
+                    onChange={(value) => setDuration(Number(value) || 0)}
+                    min={0}
+                    max={9999}
+                    suffix=" min"
+                    size="md"
+                    hideControls
+                    allowDecimal={false}
+                    allowNegative={false}
+                  />
+
+                  <Text size="xs" c="dimmed">
+                    {`Total time played: ${Math.floor(duration / 60)}h ${duration % 60}m`}
+                  </Text>
+                </Stack>
               )}
             </Stack>
 
@@ -392,7 +398,7 @@ export default function SessionModal({
               styles={{ label: { color: "white" } }}
               labelPosition="center"
               color="#424143"
-              mt="md"
+              mt="xs"
             />
 
             {/* Actions */}

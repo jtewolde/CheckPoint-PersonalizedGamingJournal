@@ -1,18 +1,23 @@
 import Link from "next/link";
+import { EmptyState, Button } from "@mantine/core";
 
 import classes from "./game.module.css";
 
 export default function notFound() {
   return (
-    <div className={classes.notFoundSection}>
-      <h1 className={classes.notFoundTitle}>Game Not Found</h1>
-
-      <p className={classes.notFoundText}>
-        The game that you are trying to search for, was not found. Try again
-        with a different name in the search bar or return back to your Dashboard
-      </p>
-
-      <Link href="/dashboard">Return to Dashboard</Link>
+    <div className={classes.notFoundContainer}>
+      <EmptyState
+        title="Game Not Found"
+        description="The game you are looking for does not exist or has been removed."
+        icon={<span className={classes.notFoundIcon}>🎮</span>}
+        size="lg"
+      >
+        <EmptyState.Actions>
+          <Button component={Link} href="/" variant="outline" color="blue">
+            Go Back Home
+          </Button>
+        </EmptyState.Actions>
+      </EmptyState>
     </div>
   );
 }

@@ -1,111 +1,173 @@
 .footer {
-  border-top: 1px solid var(--border);
   width: 100%;
+  border-top: 1px solid var(--border);
+  background: var(--mantine-color-body);
+  margin-top: auto;
 }
 
 .inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 5%;
+}
+
+/* TOP SECTION */
+
+.top {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  flex-wrap: wrap;
-}
-
-.footerText {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0px;
-  text-align: left;
-  font-family: "Noto Sans";
-}
-
-.igdbText {
-  font-size: 14px;
-  font-weight: 450;
-  align-self: center;
-  justify-self: flex-end;
-  color: rgb(255, 255, 255);
-  font-family: "Poppins";
-  text-align: left;
-}
-
-.igdbLink {
-  font-weight: bold;
-}
-
-.igdbLink:hover {
-  font-weight: bolder;
-  border-bottom: 2px solid rgb(255, 255, 255);
-  font-size: 16px;
-}
-
-.center {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding-right: -6rem;
-  margin: 0;
   gap: 20px;
 }
 
-.FAQLink {
-  font-size: 16px;
-  font-weight: 450;
-  align-self: center;
-  justify-self: center;
-  color: rgb(255, 255, 255);
-  font-family: "Poppins";
-  text-align: center;
-  border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-.FAQLink:hover {
-  font-size: 18px;
-  font-weight: 650;
-  border-bottom: 2px solid rgb(255, 255, 255);
-}
-
-.links {
+.brand {
   display: flex;
-  margin-left: auto;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
 }
 
-/* MOBILE STYLING */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(124, 92, 255, 0.12);
+  color: #9675ff;
+  transition: background 180ms ease;
+}
+
+.brand:hover .logo {
+  background: rgba(124, 92, 255, 0.2);
+}
+
+.brandName {
+  font-family: "Poppins", sans-serif;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  color: var(--mantine-color-text);
+}
+
+/* SOCIAL ICONS */
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.socialIcon {
+  color: var(--mantine-color-dimmed);
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.socialIcon:hover {
+  color: var(--mantine-color-text);
+  background: var(--mantine-color-default-hover);
+  transform: translateY(-2px);
+}
+
+/* DIVIDER */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+/* BOTTOM SECTION */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.copyright,
+.attribution {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  color: var(--mantine-color-dimmed);
+  margin: 0;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.navLink,
+.igdbLink {
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--mantine-color-dimmed);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.navLink:hover,
+.igdbLink:hover {
+  color: var(--mantine-color-text);
+}
+
+/* MOBILE */
+
 @media screen and (max-width: 768px) {
   .inner {
+    padding: 22px 20px;
+  }
+
+  .top {
     flex-direction: column;
+    gap: 16px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 18px;
     text-align: center;
-    gap: 8px;
   }
 
-  .igdbText {
+  .navigation {
+    gap: 16px 22px;
+    justify-content: center;
+  }
+
+  .copyright,
+  .attribution {
     text-align: center;
   }
 
-  .left,
-  .center,
-  .right {
-    align-items: center;
-    justify-content: center;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    width: 100%;
+  .divider {
+    margin: 18px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialIcon,
+  .brand,
+  .logo,
+  .navLink,
+  .igdbLink {
+    transition: none;
   }
 
-  .left {
-    align-items: center;
-    padding-left: 0;
-  }
-
-  .right {
-    justify-content: center;
-  }
-
-  .links {
-    justify-content: center;
+  .socialIcon:hover {
+    transform: none;
   }
 }

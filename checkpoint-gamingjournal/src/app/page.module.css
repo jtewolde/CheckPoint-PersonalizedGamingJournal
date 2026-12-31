@@ -1,409 +1,525 @@
 .hero {
-  background: url("/cyberpunkWallpaper.jpg") top center no-repeat;
-  display: flex;
-  flex-direction: column;
-  background-size: cover;
-  background-attachment: fixed;
+  --page-bg: #100d19;
+  --surface-bg: #191426;
+  --accent: #9147ff;
+  --accent-light: #bd79ff;
+  --text-primary: #f5f2ff;
+  --text-secondary: #b7aec9;
+
   position: relative;
-  min-height: 100vh; /* This ensures the hero fills the full screen */
-  max-width: 100%;
-  z-index: 10;
-  pointer-events: auto;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+/* Cyberpunk wallpaper, restricted to the upper page */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 850px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(16, 13, 25, 0.8) 0%,
+      rgba(16, 13, 25, 0.65) 45%,
+      var(--page-bg) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(16, 13, 25, 0.3),
+      transparent 50%,
+      rgba(16, 13, 25, 0.3)
+    ),
+    url("/cyberpunkWallpaper.jpg") center top / cover no-repeat;
+
+  pointer-events: none;
 }
 
 .backgroundOverlay {
-  width: 100%;
-  height: 100%;
   position: relative;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  /* Fade from transparent to dark */
-  background: linear-gradient(to bottom, rgba(20, 20, 20, 0.7) 0%, #191320 15%);
+  width: 100%;
+  min-height: 100vh;
 }
 
 .contentContainer {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
+  padding: 0 48px;
 }
 
 .mainContent {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 2rem;
-  padding: 3rem 1rem 0rem 1rem;
-  pointer-events: auto;
+  gap: 6rem;
+  padding: 3rem 0 4rem;
 }
 
-.landingPageHeader {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
+/* =========================
+   HERO
+========================= */
 
 .heroSection {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  min-height: 540px;
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  text-align: center;
   gap: 1.75rem;
-}
-
-.landingLogo {
-  display: inline-block;
-  width: 300px;
-  height: auto;
-  object-fit: contain;
-  justify-content: flex-start;
 }
 
 .logoContainer {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
 }
 
-.title {
-  font-family: "Inter", sans-serif;
-  font-size: clamp(3.5rem, 6vw, 4.75rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: white;
-  max-width: 12ch;
+.landingLogo {
+  display: block;
+  width: clamp(220px, 28vw, 320px);
+  height: auto;
+  object-fit: contain;
 }
 
 .subtitle {
-  color: rgb(234, 232, 232);
-  font-family: "Barlow";
-  font-size: 3.6rem;
-  font-weight: 700;
-  line-height: 1.3;
+  max-width: 750px;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .description {
-  color: var(--mantine-color-white);
-  max-width: 600px;
-  font-size: 1.125rem;
-  font-weight: 300;
+  max-width: 640px;
+  margin: 0 auto;
+  color: #d0c9dc;
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.8;
   text-align: center;
-  font-family: "Poppins";
-
-  @media (max-width: $mantine-breakpoint-sm) {
-    max-width: 100%;
-    font-size: 20px;
-    padding-left: 15px;
-    padding-right: 15px;
-  }
 }
 
 .buttonContainer {
   display: flex;
-  flex-direction: row;
   justify-content: center;
   align-items: center;
-  width: 90%;
   gap: 1rem;
-  pointer-events: auto;
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
 .createAccountButton,
 .discoverButton {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  font-family: "Poppins";
-  font-weight: 400;
+  min-width: 190px;
+  min-height: 50px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.createAccountButton {
+  box-shadow: 0 6px 24px rgba(145, 71, 255, 0.25);
+}
+
+.createAccountButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 30px rgba(145, 71, 255, 0.4);
 }
 
 .discoverButton {
-  border: 2px solid #fcf9ff;
+  color: var(--text-primary);
+  border: 1px solid rgba(220, 205, 255, 0.45);
+  background: rgba(20, 16, 31, 0.55);
 }
 
-.trendingHeader {
-  width: 100%;
-  min-width: 0;
+.discoverButton:hover {
+  transform: translateY(-2px);
+  background: rgba(145, 71, 255, 0.15);
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.sectionHeader {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.trendingText {
-  font-family: "Inter";
-  font-weight: 800;
-  font-size: 2.5rem;
-  color: #e9e9e9;
-}
-
-.FeatureSection {
-  position: relative;
-  z-index: 0;
-  margin-bottom: 4rem;
-}
-
-/* Icon + heading layout */
-.pageHeading {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
   width: 100%;
-  min-width: 0;
 }
 
-/* Search results heading */
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sectionIcon {
+  color: #ff985e;
+  background: rgba(255, 134, 82, 0.13);
+}
+
 .titleText {
-  font-size: 2.25rem;
-  font-weight: 750;
-  color: #f5f3ff;
-  text-align: left;
-  font-family: "Noto Sans", sans-serif;
-  letter-spacing: -1.5px;
-  line-height: 1.15;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
 }
 
 .trendingDescription {
-  font-size: 1.05rem;
-  font-weight: 400;
-  text-align: left;
-  font-family: "Barlow", sans-serif;
-  color: #aaa5bd;
-  line-height: 1.6;
   max-width: 650px;
+  color: var(--text-secondary);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .trendingSection {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  width: 100%;
+  gap: 1.5rem;
+}
 
-  gap: 1.3rem;
-  margin-bottom: 4rem;
+/* =========================
+   FEATURES GRID
+========================= */
+
+.FeatureSection {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+/* =========================
+   FEATURE SHOWCASES
+========================= */
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 7rem;
   width: 100%;
 }
 
-.imageContainer {
+.featureShowcase {
+  width: 100%;
+}
+
+.imageContainer,
+.imageReverseContainer {
   display: flex;
-  justify-content: center; /* Centers images horizontally */
   flex-direction: row;
   align-items: center;
-  gap: 3rem; /* Space between images */
-  padding: 0 20px; /* Padding for the container */
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: 100%;
 }
 
 .imageReverseContainer {
-  display: flex;
-  justify-content: center; /* Centers images horizontally */
   flex-direction: row-reverse;
-  align-items: center;
-  gap: 3rem; /* Space between images */
-  padding: 0 20px; /* Padding for the container */
+}
+
+.imageFrame {
+  flex: 1.5 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(164, 116, 255, 0.35);
+  border-radius: 14px;
+  background: var(--surface-bg);
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.28),
+    0 0 30px rgba(126, 65, 225, 0.08);
 }
 
 .image {
-  width: 850px;
+  display: block;
+  width: 100%;
   height: auto;
-  border-radius: 10px; /* Optional: rounded corners for images */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow for depth */
-  border: 1px solid #484257;
+  object-fit: contain;
+  border-radius: 13px;
 }
 
 .imageTextContainer {
   display: flex;
+  flex: 0.85 1 0;
   flex-direction: column;
-  align-items: center; /* centers the inline-block title */
+  align-items: flex-start;
   justify-content: center;
-  min-width: 500px;
+  min-width: 0;
+  max-width: 430px;
 }
 
-.libraryImageTitle,
-.gameDetailsTitle,
-.chatRoomTitle {
-  display: inline-block;
-  border-bottom: 4px solid #fcfcfc;
-  padding-bottom: 0.35rem;
-
-  color: var(--mantine-color-white);
-  font-size: 28px;
+.featureEyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+  color: var(--accent-light);
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-align: center;
-  max-width: 800px; /* Limit width for better readability */
-  font-family: "Poppins";
+  letter-spacing: 0.15em;
+  line-height: 1.4;
 }
 
-.libraryImageText,
-.gameDetailsText,
-.chatRoomText {
-  color: lightgray;
-  font-size: 20px;
-  font-weight: 500;
-  text-align: center;
-  margin-top: 1rem; /* Space between image and text */
-  max-width: 800px; /* Limit width for better readability */
-  font-family: "Inter";
+.featureTitle {
+  max-width: 450px;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-align: left;
 }
 
-.gameDetailsSection,
-.librarySection {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  justify-content: center;
+.featureDescription {
   margin-top: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 6rem;
+  color: var(--text-secondary);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  text-align: left;
 }
 
-.journalSection,
-.chatRoomSection {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 6rem;
-}
+/* =========================
+   FAQ
+========================= */
 
 .faqSection {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 0 20px; /* Padding for the FAQ section */
-  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 0 3rem;
+  gap: 2rem;
+}
+
+.faqHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .faqTitle {
-  font-family: "Inter";
-  font-size: 36px;
-  font-weight: 900;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1.2;
-  text-align: center;
-  color: white;
-  padding: 0.5rem;
-  margin-bottom: 0.6rem;
 }
 
 .faqSubtitle {
-  font-family: "Poppins";
-  font-size: 18px;
-  font-weight: 300;
-  line-height: 1.5;
-  text-align: center;
-  color: rgb(170, 169, 169);
+  max-width: 600px;
+  margin-top: 0.8rem;
+  color: var(--text-secondary);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
-@media (max-width: 1245px) {
-  .image {
-    width: 100%;
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .contentContainer {
+    padding: 0 32px;
+  }
+
+  .mainContent {
+    gap: 5rem;
+  }
+
+  .featureList {
+    gap: 5rem;
   }
 
   .imageContainer,
   .imageReverseContainer {
-    flex-direction: column; /* Stack images vertically on smaller screens */
-    align-items: center; /* Center images */
+    gap: 2.5rem;
   }
 
   .imageTextContainer {
-    min-width: auto; /* Reset min-width for smaller screens */
-    margin-top: 0; /* Reset margin for smaller screens */
+    flex: 0.9 1 0;
   }
 }
 
-@media (max-width: 968px) {
-  .mainContent {
-    padding: 2rem 1rem 0rem 1rem;
+@media (max-width: 900px) {
+  .contentContainer {
+    padding: 0 28px;
   }
 
-  .landingPageHeader {
+  .heroSection {
+    min-height: 480px;
+  }
+
+  .imageContainer,
+  .imageReverseContainer {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+    gap: 1.75rem;
   }
 
-  .title {
-    font-size: 60px;
+  .imageFrame {
+    width: 100%;
+    flex: none;
   }
 
-  .subtitle {
-    text-align: center;
-    font-size: 40px;
+  .imageTextContainer {
+    width: 100%;
+    max-width: 700px;
+    flex: none;
   }
 
-  .leftSectionHeader {
-    align-items: center;
-    text-align: center;
+  .featureTitle {
+    max-width: 100%;
   }
 
-  .buttonContainer {
-    justify-content: center;
-  }
-
-  .titleContainer {
-    align-items: center;
-    text-align: center;
-  }
-
-  .description {
-    text-align: center;
+  .featureList {
+    gap: 4.5rem;
   }
 }
 
 @media (max-width: 646px) {
-  .hero {
-    background: var(--mantine-color-dark-8);
+  .hero::before {
+    height: 650px;
+    background-position: center top;
+  }
+
+  .contentContainer {
+    padding: 0 20px;
   }
 
   .mainContent {
-    padding: 2rem 1rem 0rem 1rem;
+    gap: 4rem;
+    padding: 1.5rem 0 3rem;
   }
 
-  .title {
-    font-size: 49px;
-    line-height: 1.2;
+  .heroSection {
+    min-height: 480px;
+    padding: 2rem 0;
+    gap: 1.4rem;
+  }
+
+  .landingLogo {
+    width: min(75vw, 260px);
   }
 
   .subtitle {
-    font-size: 35px;
-    padding-left: 20px;
-    padding-right: 20px;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.15;
   }
 
   .description {
-    font-size: 18px;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 0 0.25rem;
+    font-size: 0.98rem;
+    line-height: 1.75;
   }
 
   .buttonContainer {
-    flex-direction: column; /* Stack buttons vertically */
-    gap: 1rem; /* Space between buttons */
+    flex-direction: column;
+    width: 100%;
+    gap: 0.85rem;
   }
 
-  .image {
-    width: 110%;
+  .createAccountButton,
+  .discoverButton {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .sectionHeading {
+    gap: 0.65rem;
+  }
+
+  .titleText {
+    font-size: 1.65rem;
+  }
+
+  .trendingDescription {
+    font-size: 0.95rem;
+  }
+
+  .featureList {
+    gap: 3.75rem;
   }
 
   .imageContainer,
   .imageReverseContainer {
-    flex-direction: column; /* Stack images vertically on smaller screens */
-    align-items: center; /* Center images */
+    gap: 1.4rem;
+    padding: 0;
   }
 
-  .imageTextContainer {
-    min-width: auto; /* Reset min-width for smaller screens */
-    margin-top: 0; /* Reset margin for smaller screens */
+  .imageFrame {
+    border-radius: 10px;
+  }
+
+  .image {
+    border-radius: 9px;
+  }
+
+  .featureTitle {
+    font-size: 1.65rem;
+  }
+
+  .featureDescription {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .faqSection {
+    padding: 0 0 2rem;
+    gap: 1.5rem;
+  }
+
+  .faqTitle {
+    font-size: 1.8rem;
+  }
+
+  .faqSubtitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .createAccountButton,
+  .discoverButton {
+    transition: none;
   }
 }

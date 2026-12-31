@@ -1,5 +1,4 @@
 .background {
-  background: var(--mantine-color-dark-8);
   position: relative;
   min-height: 100vh; /* Ensure the page takes up the full height */
   min-width: 100%;
@@ -12,7 +11,7 @@
 .wrapper {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
+  padding: 1.25rem;
   gap: 1rem;
   flex: 1;
   position: relative;

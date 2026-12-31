@@ -1,312 +1,237 @@
 "use client";
 
-import { Button, Text, Title, Image, ThemeIcon } from "@mantine/core";
-
-import { UserRoundPlus, Search, Megaphone, Flame } from "lucide-react";
+import { Button, Text, Image, ThemeIcon } from "@mantine/core";
+import { UserRoundPlus, Search, Flame } from "lucide-react";
 import { FeaturesGrid } from "../components/Features/Features";
-
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useAuth } from "@/context/Authcontext";
 import { useMediaQuery } from "@mantine/hooks";
 import { motion } from "motion/react";
 
 import classes from "./page.module.css";
-
 import Questions from "@/components/FrequentQuestions/FrequentQuestions";
 import TrendingSection from "@/components/Sections/TrendingSection/TrendingSection";
 import CheckpointLogo from "../../public/LandingPageLogoFinal.png";
 
+const features = [
+  {
+    title: "Your Game Library Awaits",
+    description:
+      "Browse and manage your entire game collection effortlessly. Sort, filter, and explore your library with an interface designed around gamers. Whether you're checking your backlog or searching for something new to play, your library is always organized and easy to navigate.",
+    image: "/NewLibrary.png",
+    alt: "CheckPoint game library",
+    reverse: false,
+  },
+  {
+    title: "Dive into Game Details",
+    description:
+      "View detailed information for every game, including descriptions, platforms, screenshots, and similar titles. Discover new games tailored to your interests, and add them to your library with a single click.",
+    image: "/GameDetails.png",
+    alt: "CheckPoint game details page",
+    reverse: true,
+  },
+  {
+    title: "Your Personal Gaming Journal",
+    description:
+      "Keep track of your gaming journey with journal entries. Write about your gaming experiences, document your achievements, and reflect on your progress. Capture memorable quests, challenging boss fights, and everything in between.",
+    image: "/NewJournal.png",
+    alt: "CheckPoint gaming journal",
+    reverse: false,
+  },
+  {
+    title: "Track Your Play Sessions",
+    description:
+      "Log every gaming session and visualize your activity over time with a built-in heatmap. See when you played, how long you spent, and what you accomplished—so you always know exactly where you left off.",
+    image: "/NewSessionsPage.png",
+    alt: "CheckPoint play session calendar",
+    reverse: true,
+  },
+];
+
+function FeatureShowcase({ feature }: { feature: (typeof features)[number] }) {
+  return (
+    <motion.section
+      className={classes.featureShowcase}
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <div
+        className={
+          feature.reverse
+            ? `${classes.imageContainer} ${classes.imageReverseContainer}`
+            : classes.imageContainer
+        }
+      >
+        <div className={classes.imageFrame}>
+          <Image
+            src={feature.image}
+            alt={feature.alt}
+            className={classes.image}
+          />
+        </div>
+
+        <div className={classes.imageTextContainer}>
+          <span className={classes.featureEyebrow}>CHECKPOINT FEATURES</span>
+
+          <Text className={classes.featureTitle}>{feature.title}</Text>
+
+          <Text className={classes.featureDescription}>
+            {feature.description}
+          </Text>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
+
 export default function Home() {
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
-  const { isAuthenticated, setIsAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const isMobile = useMediaQuery("(max-width: 646px)");
 
-  // Redirect to dashboard if user is autheenticated
   useEffect(() => {
-    setMounted(true);
-
     if (isAuthenticated) {
-      router.push("/dashboard");
+      router.replace("/dashboard");
     }
   }, [isAuthenticated, router]);
 
-  // Handle Create Account Button click to go to signup
-  const handleClick = () => {
+  const handleCreateAccount = () => {
     router.push("/auth/signup");
   };
 
   return (
-    <div className={classes.hero}>
+    <main className={classes.hero}>
       <div className={classes.backgroundOverlay}>
         <div className={classes.contentContainer}>
           <div className={classes.mainContent}>
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
+            {/* Hero */}
+            <motion.section
+              className={classes.heroSection}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <div className={classes.logoContainer}>
+                <Image
+                  src={CheckpointLogo.src}
+                  alt="CheckPoint"
+                  className={classes.landingLogo}
+                />
+
+                <Text className={classes.subtitle}>
+                  Never lose your progress.
+                </Text>
+              </div>
+
+              <Text className={classes.description}>
+                Keep your entire gaming collection organized, track every play
+                session, capture your favorite moments, and always know exactly
+                where you left off.
+              </Text>
+
+              <div className={classes.buttonContainer}>
+                <Button
+                  className={classes.createAccountButton}
+                  variant="gradient"
+                  gradient={{ from: "#7938f5", to: "#a855f7", deg: 100 }}
+                  size="lg"
+                  radius="md"
+                  fullWidth={isMobile}
+                  rightSection={<UserRoundPlus size={19} />}
+                  onClick={handleCreateAccount}
+                >
+                  Get Started Free
+                </Button>
+
+                <Button
+                  className={classes.discoverButton}
+                  variant="outline"
+                  color="gray"
+                  size="lg"
+                  radius="md"
+                  fullWidth={isMobile}
+                  rightSection={<Search size={19} />}
+                  onClick={() => router.push("/discover")}
+                >
+                  Discover Games
+                </Button>
+              </div>
+            </motion.section>
+
+            {/* Trending Games */}
+            <motion.section
+              className={classes.trendingSection}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
             >
-              <div className={classes.landingPageHeader}>
-                <div className={classes.heroSection}>
-                  <div className={classes.logoContainer}>
-                    <Image
-                      src={CheckpointLogo.src}
-                      alt="CheckPoint Logo"
-                      className={classes.landingLogo}
-                      style={{ cursor: "pointer" }}
-                    />
-                    <Text className={classes.subtitle}>
-                      Never lose your progress.
-                    </Text>
-                  </div>
+              <div className={classes.sectionHeader}>
+                <div className={classes.sectionHeading}>
+                  <ThemeIcon
+                    size={42}
+                    radius="md"
+                    className={classes.sectionIcon}
+                  >
+                    <Flame size={24} />
+                  </ThemeIcon>
 
-                  <Text className={classes.description}>
-                    Keep your entire gaming collection organized, track every
-                    play session, capture your favorite moments, and always know
-                    exactly where you left off.
-                  </Text>
-
-                  <div className={classes.buttonContainer}>
-                    <Button
-                      className={classes.createAccountButton}
-                      variant="filled"
-                      size="lg"
-                      radius="md"
-                      fullWidth={isMobile}
-                      rightSection={<UserRoundPlus size={20} />}
-                      onClick={handleClick}
-                    >
-                      Get Started Free
-                    </Button>
-
-                    <Button
-                      className={classes.discoverButton}
-                      variant="white"
-                      autoContrast
-                      size="lg"
-                      radius="md"
-                      fullWidth={isMobile}
-                      rightSection={<Search size={20} />}
-                      onClick={() => router.push("/discover")}
-                    >
-                      Discover Games
-                    </Button>
-                  </div>
+                  <h2 className={classes.titleText}>Trending Games</h2>
                 </div>
-              </div>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
+                <Text className={classes.trendingDescription}>
+                  Explore the hottest games capturing attention today.
+                </Text>
+              </div>
+
+              <TrendingSection />
+            </motion.section>
+
+            {/* Features Grid */}
+            <motion.section
+              className={classes.FeatureSection}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
             >
-              <div className={classes.FeatureSection}>
-                <FeaturesGrid />
-              </div>
-            </motion.div>
+              <FeaturesGrid />
+            </motion.section>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
+            {/* Feature Showcases */}
+            <div className={classes.featureList}>
+              {features.map((feature) => (
+                <FeatureShowcase key={feature.title} feature={feature} />
+              ))}
+            </div>
+
+            {/* FAQ */}
+            <motion.section
+              className={classes.faqSection}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
             >
-              <div className={classes.trendingSection}>
-                <div className={classes.trendingHeader}>
-                  <div className={classes.pageHeading}>
-                    <ThemeIcon
-                      className={classes.sectionIcon}
-                      size={isMobile ? 40 : 50}
-                      radius="md"
-                      style={{
-                        color: "#ff8652",
-                        backgroundColor: "rgba(255, 134, 82, 0.13)",
-                      }}
-                    >
-                      <Flame size={28} strokeWidth={2.2} />
-                    </ThemeIcon>
-                    <h1 className={classes.titleText}>Trending Games</h1>
-                  </div>
+              <div className={classes.faqHeader}>
+                <span className={classes.featureEyebrow}>GOT QUESTIONS?</span>
 
-                  <Text className={classes.trendingDescription}>
-                    Explore the hottest games capturing attention today.
-                  </Text>
-                </div>
+                <h2 className={classes.faqTitle}>Frequently Asked Questions</h2>
 
-                <TrendingSection />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={classes.librarySection}>
-                <div className={classes.imageContainer}>
-                  <Image
-                    src="/NewLibrary.png"
-                    alt="Library Page"
-                    className={classes.image}
-                    width={650}
-                    height={560}
-                  />
-
-                  <div className={classes.imageTextContainer}>
-                    <Text
-                      className={classes.libraryImageTitle}
-                      size="xl"
-                      mt="lg"
-                    >
-                      Your Game Library Awaits
-                    </Text>
-
-                    <Text
-                      className={classes.libraryImageText}
-                      size="lg"
-                      mt="lg"
-                    >
-                      Browse and manage your entire game collection
-                      effortlessly. Sort, filter, and explore your library with
-                      an interface designed around gamers. Whether you're
-                      checking your backlog or searching for something new to
-                      play, your library is always organized and easy to
-                      navigate.
-                    </Text>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={classes.gameDetailsSection}>
-                <div className={classes.imageReverseContainer}>
-                  <Image
-                    src="/GameDetails.png"
-                    alt="Game Details Page"
-                    className={classes.image}
-                    width={650}
-                    height={500}
-                  />
-
-                  <div className={classes.imageTextContainer}>
-                    <Text
-                      className={classes.gameDetailsTitle}
-                      size="xl"
-                      mt="lg"
-                    >
-                      Dive into Game Details
-                    </Text>
-
-                    <Text className={classes.gameDetailsText} size="lg" mt="lg">
-                      View detailed information for every game, including
-                      descriptions, platforms, screenshots, and similar titles.
-                      Discover new games tailored to your interests, and add
-                      them to your library with a single click.
-                    </Text>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={classes.journalSection}>
-                <div className={classes.imageContainer}>
-                  <Image
-                    src="/NewJournal.png"
-                    alt="Journal Page"
-                    className={classes.image}
-                    width={800}
-                    height={600}
-                  />
-
-                  <div className={classes.imageTextContainer}>
-                    <Text className={classes.chatRoomTitle} size="xl" mt="lg">
-                      Your Personal Gaming Journal
-                    </Text>
-
-                    <Text className={classes.chatRoomText} size="lg" mt="lg">
-                      Keep track of your gaming journey with our journal entries
-                      feature. Write about your gaming experiences, document
-                      your achievements, and reflect on your progress. Whether
-                      it's a memorable quest, a tough boss fight, or a new
-                      strategy you discovered, your journal is the perfect place
-                      to capture it all.
-                    </Text>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={classes.chatRoomSection}>
-                <div className={classes.imageReverseContainer}>
-                  <Image
-                    src="/PlaySession.png"
-                    alt="PlaySession Calendar"
-                    className={classes.image}
-                    width={800}
-                    height={600}
-                  />
-
-                  <div className={classes.imageTextContainer}>
-                    <Text className={classes.chatRoomTitle}>
-                      Track Your Play Sessions
-                    </Text>
-
-                    <Text className={classes.chatRoomText}>
-                      Log every gaming session and visualize your activity over
-                      time with a built-in calendar. See when you played, how
-                      long you spent, and what you accomplished—so you always
-                      know exactly where you left off.
-                    </Text>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className={classes.faqSection}>
-                <Title className={classes.faqTitle} c="white" size="xl">
-                  Frequently Asked Questions
-                </Title>
-
-                <Text className={classes.faqSubtitle} c="white">
+                <Text className={classes.faqSubtitle}>
                   Everything you need to know before starting your gaming
                   journey with CheckPoint.
                 </Text>
-
-                <Questions />
               </div>
-            </motion.div>
+
+              <Questions />
+            </motion.section>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

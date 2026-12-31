@@ -75,6 +75,91 @@ export async function GET(req: NextRequest) {
     // 1. Get game information like name, rating, screenshots, etc
     // -----------------------------------------------------------
 
+    const igdbQuery = `
+      fields
+        name,
+        summary,
+        storyline,
+        first_release_date,
+        version_title,
+        game_type.type,
+        game_status.status,
+
+        rating,
+        rating_count,
+        aggregated_rating,
+        aggregated_rating_count,
+
+        genres.name,
+        themes.name,
+        keywords.name,
+
+        platforms.name,
+        platforms.abbreviation,
+        platforms.platform_logo.url,
+
+        game_modes.name,
+        player_perspectives.name,
+
+        multiplayer_modes.campaigncoop,
+        multiplayer_modes.dropin,
+        multiplayer_modes.lancoop,
+        multiplayer_modes.offlinecoop,
+        multiplayer_modes.offlinecoopmax,
+        multiplayer_modes.offlinemax,
+        multiplayer_modes.onlinecoop,
+        multiplayer_modes.onlinecoopmax,
+        multiplayer_modes.onlinemax,
+        multiplayer_modes.splitscreen,
+        multiplayer_modes.splitscreenonline,
+        multiplayer_modes.platform.name,
+
+        involved_companies.company.name,
+        involved_companies.company.logo.url,
+        involved_companies.developer,
+        involved_companies.publisher,
+
+        franchises.name,
+        collections.name,
+
+        game_engines.name,
+
+        age_ratings.rating_category.rating,
+        age_ratings.rating_category.organization.name,
+
+        release_dates.human,
+        release_dates.platform.name,
+
+        cover.url,
+        screenshots.url,
+        artworks.url,
+
+        videos.name,
+        videos.video_id,
+
+        similar_games.name,
+        similar_games.cover.url,
+        similar_games.genres.name,
+        similar_games.platforms.name,
+        similar_games.game_type.type,
+        similar_games.total_rating,
+        similar_games.first_release_date,
+
+        collections.games.name,
+        collections.games.cover.url,
+        collections.games.total_rating,
+        collections.games.first_release_date,
+        collections.games.genres.name,
+        collections.games.platforms.name,
+        collections.games.game_type.type,
+
+        websites.url,
+      websites.type.type,
+      websites.trusted;
+
+      where id = ${id};
+    `;
+
     const igdbRes = await fetch(IGDB_URL, {
       method: "POST",
       headers: {
@@ -82,12 +167,17 @@ export async function GET(req: NextRequest) {
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": "text/plain",
       },
-      body: `fields name, summary, storyline, genres.name, platforms.name, platforms.abbreviation, platforms.platform_logo.url, game_modes.name, game_type.type, themes.name, involved_companies.company.name, involved_companies.publisher, involved_companies.developer, involved_companies.company.logo.url, cover.url, rating, rating_count, aggregated_rating, aggregated_rating_count, version_title, screenshots.url, artworks.url, videos.name, videos.video_id, first_release_date, release_dates.human, release_dates.platform.name, similar_games.cover.url, similar_games.name, similar_games.genres.name, similar_games.platforms.name, similar_games.game_type.type, similar_games.total_rating, similar_games.first_release_date, age_ratings.rating_category.rating, age_ratings.rating_category.organization.name, collections.games.cover.url, collections.games.name, collections.games.total_rating, collections.games.first_release_date, collections.games.genres.name, collections.games.platforms.name, collections.games.game_type.type; where id = ${id};`,
+      body: igdbQuery,
     });
 
     if (!igdbRes.ok) {
-      const errorData = await igdbRes.json();
-      console.error("IGDB API Error: ", errorData);
+      const errorData = await igdbRes.text();
+
+      console.error("IGDB API Error:", {
+        status: igdbRes.status,
+        message: errorData,
+        query: igdbQuery,
+      });
       return NextResponse.json(
         { message: "Failed to fetch game details", error: errorData },
         { status: igdbRes.status },

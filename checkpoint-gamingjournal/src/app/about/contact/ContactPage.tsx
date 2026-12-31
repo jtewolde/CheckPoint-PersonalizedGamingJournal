@@ -1,116 +1,197 @@
-'use client'
+"use client";
 
-import React from "react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
-import { Textarea, TextInput, Button, Title, Text, Select } from "@mantine/core";
+import {
+  Textarea,
+  TextInput,
+  Button,
+  Title,
+  Text,
+  Select,
+  Paper,
+  Stack,
+  Group,
+  Divider,
+  ThemeIcon,
+} from "@mantine/core";
+
 import { Mail, SendHorizonal, MessageCircle } from "lucide-react";
 
-import toast from "react-hot-toast";
+import { toast } from "react-toastify";
 
-import classes from './contact.module.css';
+import classes from "./contact.module.css";
+
+const subjectOptions = [
+  { value: "general", label: "General Inquiry" },
+  { value: "support", label: "Technical Support" },
+  { value: "feedback", label: "Feedback or Suggestions" },
+];
 
 export default function Contact() {
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [subject, setSubject] = useState("");
-    const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const [loading, setLoading] = useState(false);
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-    const subjectOptions = [
-        { value: 'general', label: 'General Inquiry' },
-        { value: 'support', label: 'Support' },
-        { value: 'feedback', label: 'Feedback' },
-    ];
+    if (!email.trim() || !subject || !message.trim()) {
+      toast.error("Please complete all required fields.");
+      return;
+    }
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setLoading(true);
+    setLoading(true);
 
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          email: email.trim(),
+          subject: subjectOptions.find((option) => option.value === subject)
+            ?.label,
+          message: message.trim(),
+        }),
+      });
 
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: 'application/json'
-                },
-                body: JSON.stringify({
-                    access_key: "41c9e728-b9c4-4273-ae27-ca26deb4825d",
-                    name: name,
-                    email: email,
-                    subject: subject,
-                    message: message
-                })
-            });
+      const result = await response.json();
 
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to submit your message.");
+      }
 
-            // Handle successful form submission
-            toast.success("Form submitted successfully!")
-        } catch (error) {
-            console.error("Error submitting form:", error);
-            toast.error("There was an error submitting the form. Please try again.")
-        } finally {
-            setLoading(false);
-        }
-    };
+      toast.success("Your message has been sent successfully!");
 
-    return (
-        <div className={classes.wrapper} >
+      // Reset form after successful submission
+      setEmail("");
+      setSubject(null);
+      setMessage("");
+    } catch (error) {
+      console.error("Error submitting contact form:", error);
 
-            <Title className={classes.title} order={1} c='white'>Contact Us</Title>
+      toast.error("Unable to send your message. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            <Text fz='md' mb='sm' className={classes.text}>
-                If you have any questions, feedback, or inquiries, please feel free to reach out to us using the form below. We value your input and will get back to you as soon as possible.
-            </Text>
+  return (
+    <main className={classes.main}>
+      {/* Page Header */}
+      <Stack gap={6} className={classes.header}>
+        <Title order={1} className={classes.title}>
+          Contact Us
+        </Title>
 
-            <div className={classes.container}>
+        <Text className={classes.description}>
+          Have a question, feedback, or need assistance? We'd love to hear from
+          you. Send us a message using the form below and we'll get back to you
+          as soon as possible.
+        </Text>
+      </Stack>
 
-                <div className={classes.contactInfo} >
-                    
-                    <form className={classes.form} onSubmit={handleSubmit}>
-                        <TextInput radius='md' variant="filled" type="name" label="Enter your Name (Optional)" placeholder="Name" value={name} onChange={(e) => setName(e.currentTarget.value)} required={false} size='md' className={classes.name} />
+      <Divider className={classes.divider} />
 
-                        <Select
-                            value={subject}
-                            onChange={(subject) => setSubject(subject || "")}
-                            classNames={{
-                                option: classes.selectOption
-                            }}
-                            radius='md'
-                            name="subject"
-                            size="md"
-                            variant="filled" 
-                            type='text'
-                            label="Subject"
-                            placeholder="Select a Subject"
-                            required={true} 
-                            className={classes.subject}
-                            styles={{
-                                dropdown: { backgroundColor: '#212121', border: '1px solid #e4e4e4', color: 'white' },
-                            }}
-                            data={
-                                subjectOptions.map((option) => ({
-                                    value: option.value,
-                                    label: option.label
-                                }))
-                            } 
-                        />
-                        
-                        <TextInput type="email" variant="filled" label="Enter your Email" placeholder="Email" required={true} withAsterisk leftSection={<Mail />} size="md" className={classes.email} value={email} onChange={(e) => setEmail(e.currentTarget.value)} />
-                        <Textarea name="message" variant="filled" withAsterisk autosize required={true} label="Enter your Message" placeholder="Message" size="md" leftSection={<MessageCircle size={20} />} className={classes.message} value={message} onChange={(e) => setMessage(e.currentTarget.value)} />
-                        <Button size="md" type="submit" className={classes.sendButton} radius="md" rightSection={<SendHorizonal />} color="green" loading={loading} disabled={!email || !message || !subject} >Send</Button>
-                    </form>
+      {/* Contact Form */}
+      <div className={classes.content}>
+        <Paper className={classes.contactCard} radius="md" p="lg">
+          <Stack gap="lg">
+            {/* Form Header */}
+            <Group gap="sm" align="center">
+              <ThemeIcon size={44} radius="md" variant="light" color="violet">
+                <Mail size={23} />
+              </ThemeIcon>
 
-                </div>
+              <Stack gap={2}>
+                <Title order={2} className={classes.cardTitle}>
+                  Send us a message
+                </Title>
 
-            </div>
+                <Text className={classes.cardDescription}>
+                  We appreciate your feedback and inquiries.
+                </Text>
+              </Stack>
+            </Group>
 
-        </div>
-    );
+            <Divider className={classes.divider} />
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className={classes.form}>
+              <Select
+                label="What feedback, question, or issue would you like to discuss?"
+                placeholder="Select a subject"
+                data={subjectOptions}
+                value={subject}
+                onChange={setSubject}
+                type="text"
+                required
+                allowDeselect={false}
+                radius="md"
+                size="md"
+                className={classes.input}
+                comboboxProps={{
+                  withinPortal: true,
+                }}
+              />
+
+              <TextInput
+                label="Email Address"
+                placeholder="Enter your email address"
+                type="email"
+                leftSection={<Mail size={17} color="white" />}
+                value={email}
+                onChange={(e) => setEmail(e.currentTarget.value)}
+                autoComplete="email"
+                maxLength={254}
+                required
+                radius="md"
+                size="md"
+                className={classes.input}
+              />
+
+              <Textarea
+                label="Message"
+                placeholder="Tell us how we can help..."
+                description="Please provide as much detail as possible."
+                value={message}
+                onChange={(e) => setMessage(e.currentTarget.value)}
+                minRows={5}
+                maxRows={10}
+                maxLength={5000}
+                autosize
+                required
+                radius="md"
+                size="md"
+                className={classes.input}
+              />
+
+              <Group justify="flex-end" mt="xs">
+                <Button
+                  type="submit"
+                  size="md"
+                  radius="md"
+                  fullWidth
+                  className={classes.sendButton}
+                  leftSection={<SendHorizonal size={17} />}
+                  loading={loading}
+                  disabled={
+                    !email.trim() || !message.trim() || !subject || loading
+                  }
+                >
+                  Send Message
+                </Button>
+              </Group>
+            </form>
+          </Stack>
+        </Paper>
+      </div>
+    </main>
+  );
 }

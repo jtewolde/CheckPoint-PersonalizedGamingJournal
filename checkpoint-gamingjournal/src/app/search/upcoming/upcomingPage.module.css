@@ -16,7 +16,7 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: 0.4rem;
-  padding: 2rem;
+  padding: 1.25rem;
   z-index: 1;
   pointer-events: auto;
 

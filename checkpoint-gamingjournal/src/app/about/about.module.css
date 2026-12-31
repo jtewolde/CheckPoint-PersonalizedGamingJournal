@@ -1,48 +1,198 @@
+/* Main Layout */
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #f5f5f5;
+  padding: 0.5rem 0;
+}
 
-.main{
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+.content {
+  width: 100%;
+  gap: 2rem;
+}
+
+/* Page Header */
+.header {
+  width: 100%;
+  gap: 0.65rem;
+}
+
+.eyebrow {
+  color: #a78bfa;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.title {
+  color: #f5f5f5;
+  font-family: "Poppins", sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.description {
+  color: #b8b8c2;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 800px;
+}
+
+/* Header Tags */
+.tags {
+  margin-top: 0.5rem;
+}
+
+.tag {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Dividers */
+.divider {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Introduction */
+.introduction {
+  width: 100%;
+  max-width: 900px;
+}
+
+.section {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sectionTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f5f5f5;
+  text-align: left;
+}
+
+.text {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: #b5b5bf;
+  text-align: left;
+}
+
+/* Feature Cards */
+.featureCard {
+  height: 100%;
+  background: #222229;
+  border: 1px solid #38383f;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-3px);
+  border-color: #8064c5;
+  background: #292832;
+}
+
+.featureTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.featureDescription {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+}
+
+/* Developer */
+.developerCard {
+  background: #222229;
+  border: 1px solid #38383f;
+  transition: border-color 180ms ease;
+}
+
+.developerCard:hover {
+  border-color: #6650a4;
+}
+
+/* Mobile */
+@media (max-width: 48em) {
+  .main {
+    padding: 0;
+  }
+
+  .content {
+    gap: 1.5rem;
+  }
+
+  .header {
+    gap: 0.5rem;
+  }
+
+  .title {
+    font-size: 1.65rem;
+    line-height: 1.35;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .sectionTitle {
+    font-size: 1.1rem;
+  }
+
+  .text {
+    font-size: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .featureCard {
     padding: 1rem;
+  }
+
+  .developerCard {
+    padding: 1rem;
+  }
+
+  .tags {
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 4px 7px;
+  }
 }
 
-.title{
-    font-family: 'Poppins';
-    font-weight: 600;
-    border-bottom: 2px solid white;
-}
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .featureCard,
+  .developerCard {
+    transition: none;
+  }
 
-.subtitle{
-    font-size: 1.6rem;
-    font-weight: 600;
-    font-family: 'Poppins';
-    color: #fdfdfd;
-}
-
-.text{
-    color: rgb(209, 209, 209);
-    font-size: 1.4rem;
-    font-family: 'Poppins';
-    text-align: left;
-    max-width: 800px;
-    margin-bottom: 2rem;
-}
-
-.list{
-    color: rgb(209, 209, 209);
-    font-size: 1rem;
-    font-family: 'Poppins';
-    text-align: left;
-    margin-bottom: 2rem;
-}
-
-.navLinks:hover{
-    background-color: rgb(0, 0, 0, 0.5);
-    border-bottom: 4px solid white;
-}
-
-.mobileSidebarBorder{
-    border-bottom: 2px solid white;
+  .featureCard:hover {
+    transform: none;
+  }
 }

@@ -443,12 +443,20 @@ export default function SessionsPage() {
     [sessions],
   );
 
+  // Get the calendar date directly from the stored session date.
+  // Avoid timezone conversions that can shift the date backward.
+  const getSessionDateKey = (date: string) => {
+    if (!date) return "";
+
+    return date.split("T")[0];
+  };
+
   // Group sessions by calendar date.
   const groupedSessions = useMemo(() => {
     return filteredSessions.reduce<Record<string, any[]>>((groups, session) => {
       if (!session.date) return groups;
 
-      const dateKey = new Date(session.date).toLocaleDateString("en-CA");
+      const dateKey = getSessionDateKey(session.date);
 
       if (!groups[dateKey]) {
         groups[dateKey] = [];
